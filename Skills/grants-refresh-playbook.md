@@ -3,7 +3,7 @@
 **Skill type:** Administrator — schemes catalogue + per-product grants overlay  
 **Orchestrator:** *“grants refresh”*, *“refresh schemes”*, *“product grants integrator”*, *“marketplace grants check”* → this file  
 **Parent:** `Skills/agents-data-refresh-playbook.md`  
-**Last updated:** 17 Jun 2026
+**Last updated:** 30 Nov 2026
 
 ---
 
@@ -15,14 +15,14 @@
 | ⭐ **2** | **`Skills/product-addition-workflow.md`** | Adding marketplace products — **mandatory** integrator step |
 | ⭐ **3** | **`Skills/grants-schemes-finder.md`** | Research new schemes → edit `schemes.json` |
 | ⭐ **4** | **`SCHEMES_ADMIN_GUIDE.md`** | Wix schemes **portal** via Mongo + `schemes-admin.html` |
-| ⭐ **5** | **`GRANTS_REVIEW_2026-05-11.md`** | Last structured scheme review queue (May 2026) |
+| ⭐ **5** | **`GRANTS_REVIEW_2026-11-30.md`** | Latest scheme review queue (Q4 2026) · older: `GRANTS_REVIEW_2026-05-11.md` |
 | ⭐ **6** | This file | End-to-end refresh order + interface map |
 
 ### Legacy / do not follow as primary
 
 | Document | Why stale |
 |----------|-----------|
-| `GRANTS_PORTAL_CURRENT_STATUS.md` (Nov 2025) | Says 16+24 schemes; repo now has **78** in `schemes.json` |
+| `GRANTS_PORTAL_CURRENT_STATUS.md` (Nov 2025) | Says 16+24 schemes; repo now has **81** rows in `schemes.json` |
 | `HOW-TO-ADD-MORE-GRANTS.md` | Embeds schemes in old HTML — use **`schemes.json`** instead |
 | `GRANTS_OVERLAY_SYSTEM_DOCUMENTATION.md` | Client-side overlay pattern; production uses **JSON exports** |
 | `grants-to-add.json` | Legacy helper — new rows go in **`schemes.json`** |
@@ -60,6 +60,23 @@
 
 **New product workflow:** `Skills/product-addition-workflow.md` — product must exist in DB/`FULL-DATABASE-5554.json`, then **always** run integrator.
 
+### Layer C — Andrieus **Grants Wire** brief (editorial)
+
+**Generator:** `npm run build:grants-daily-brief` (`scripts/build-grants-daily-brief.js`)  
+**Output:** `data/grants-daily-brief.json`  
+**Merged at runtime with:** live `schemes.json` in `services/grants-wire-snapshot.js` → `GET /api/grants-wire/snapshot`
+
+| Wire region | Live from API (deploy / `schemes.json`) | Needs brief rebuild + commit |
+|-------------|----------------------------------------|------------------------------|
+| KPIs (total / active / region counts) | ✅ | — |
+| Deadline ticker (120d horizon) | ✅ | — |
+| Trust line (`schemes.json` mtime) | ✅ | — |
+| **“As of” date**, headline, closing-soon cards, bullets | ✅ uses regenerated `closingSoon` | **`briefDate`**, headline text, bullets, `comingSoon` watches |
+
+**Consumers:** `greenways-grants-wire-main.html`, grants desk embed, Andrieus wire intent (`buildGrantsWireAnswer`).
+
+Until a daily cron ships, **run the builder after every `schemes.json` edit** you expect demos to show (same rhythm as Vincent’s `build:finance-daily-review`, but **git-backed** today).
+
 ---
 
 ## Known sync gap (Jun 2026) ⚠️
@@ -94,6 +111,8 @@ Runtime code **prefers** `products-with-grants-and-collection.json` over `produc
 | **Equipment deep dive** | Same overlay preference as widget | Same |
 | **`grants-portal-enhanced.html`** | Legacy JS merge | Not on agent path — avoid for agents |
 | **Edwardo verify** | `schemes.json` mtime vs export `exportDate` | Read-only |
+| **Grants Wire** (`/greenways/grants-wire-main`) | `/api/grants-wire/snapshot` = schemes + `grants-daily-brief.json` + feed | Deploy for counts; **brief JSON** for “As of” copy |
+| **Grants wire spotlights** | `data/grants-wire-feed.json` | Staff edit / future feed builder |
 
 ---
 
@@ -101,7 +120,7 @@ Runtime code **prefers** `products-with-grants-and-collection.json` over `produc
 
 ### 1. Reconcile scheme catalogue
 
-- [ ] Review `schemes.json` (78 rows today) against `GRANTS_REVIEW_2026-05-11.md` pending items
+- [ ] Review `schemes.json` (**81** rows today) against `GRANTS_REVIEW_2026-11-30.md` (and archive reviews)
 - [ ] If using **schemes admin**: export from admin or run `database/import-schemes.js` / sync policy your team uses — **one** catalogue must be master
 - [ ] `GET /api/schemes?limit=200` on Render ≈ row count in `schemes.json`
 
@@ -125,7 +144,18 @@ npm run build:products-grants-bundle
 
 Merges fresh grants from step 2 with collection agency fields (preserved from prior bundle / `products-with-collection.json`, or computed via `collection-agencies-system.js`).
 
-### 4. Sustainable catalog (non-ETL `sust_*`)
+### 4. Andrieus Grants Wire brief (headline + As-of)
+
+```bash
+npm run build:grants-daily-brief
+```
+
+- Regenerates **`closingSoon`** from current `schemes.json` (same open-scheme rules as wire KPIs).
+- Sets **`meta.briefDate`**, headline, and catalogue bullets.
+- Preserves **`comingSoon`** / **`notes`** from the previous brief (curated watch cards — edit `data/grants-daily-brief.json` or add `data/grants-daily-brief.static.json` when you want to change them).
+- **Commit `data/grants-daily-brief.json`** with the schemes commit so Render embeds show the new “As of …” line.
+
+### 5. Sustainable catalog (non-ETL `sust_*`)
 
 ```bash
 npm run enrich:sustainable-products
@@ -133,7 +163,7 @@ npm run enrich:sustainable-products
 
 Uses same `combined-grants-loader.js` + `schemes.json`.
 
-### 5. QA
+### 6. QA
 
 ```bash
 npm run validate:agent-data
@@ -148,11 +178,39 @@ node check-product-grants.js   # compares bundle vs legacy portal (informational
 - Edwardo → verify **grants** + **products** checks
 - Spot-check: `/api/product-widget/etl_XX_XXXXX` grant chips vs Andrieus answer for same category
 - Schemes portals: hard refresh, filter NL/UK
+- Grants Wire: `GET /api/grants-wire/snapshot` — `totalSchemes` / `activeSchemes` match catalogue; `brief.meta.briefDate` matches today after step 4
 
-### 6. Deploy
+### 7. Deploy
 
-- Commit `schemes.json`, `products-with-grants.json`, **`products-with-grants-and-collection.json`** together
+- Commit **`schemes.json`**, **`data/grants-daily-brief.json`**, `products-with-grants.json`, **`products-with-grants-and-collection.json`** together
 - Push → `/health` → smokes on Render
+
+---
+
+## Automation (cron) — current vs planned
+
+**Today (no extra cron required for counts):**
+
+- **`/api/grants-wire/snapshot`** reads `schemes.json` on each request (5‑minute in-process cache). After git deploy, **81 / 73**-style KPIs and deadline lanes update automatically.
+- **Headline / “As of …”** come from **`data/grants-daily-brief.json` in git** — they change only when you run **`npm run build:grants-daily-brief`** and push (Nov 2026 baseline).
+
+**Same pattern as Vincent (reference):**
+
+| Agent | Auto on Render today | Git / staff step |
+|-------|----------------------|------------------|
+| **Vincent** | `services/finance-daily-cron.js` → `npm run build:finance-daily` (prices + wire skim) | Newsletter publish for edition copy |
+| **Zara** | `services/wire-refresh-cron.js` → `refresh:agents-weekly` (deals feed + highlights) | Seeds / weekly input in repo |
+| **Andrieus** | KPIs live via API only | **`build:grants-daily-brief`** after scheme edits |
+
+**Planned (backlog — pick one when automating):**
+
+1. **Weekly Render cron** — extend `wire-refresh-cron.js` or `refresh:agents-weekly` with `npm run build:grants-daily-brief` so the **live disk** brief stays fresh between deploys (⚠️ redeploy still resets to git copy unless you also commit).
+2. **CI weekly PR** — GitHub Action: rebuild brief from `schemes.json` on main, open PR for staff merge (matches deals/highlights discipline).
+3. **Daily cron + staff queue** — like RVO headline candidates: only needed if you add external grant headline ingestion (not built yet).
+
+**Do not automate yet:** `comingSoon` watch cards stay **staff-curated** until Andrieus has a news/scheme headline ingest; the builder keeps them across runs.
+
+**Manifest:** `data/agents-data-pipeline.json` → step `build-grants-daily-brief` (after bundle).
 
 ---
 
@@ -165,6 +223,8 @@ node check-product-grants.js   # compares bundle vs legacy portal (informational
 | *“New marketplace product?”* | `Skills/product-addition-workflow.md` |
 | *“Add a scheme?”* | `schemes.json` + `Skills/grants-schemes-finder.md`; portal via `SCHEMES_ADMIN_GUIDE.md` |
 | *“Are grants stale?”* | Edwardo verify or `agents-admin.html` data sources |
+| *“Grants Wire still shows old As-of date?”* | Run `npm run build:grants-daily-brief` → commit → push |
+| *“Auto-update Andrieus wire?”* | This section — KPIs already live; brief needs cron + git or weekly PR |
 
 ---
 
@@ -175,6 +235,12 @@ node check-product-grants.js   # compares bundle vs legacy portal (informational
 3. **systems-agent-health** — warns when bundle `exportDate` < `products-with-grants.json` or legacy hardcoded grants system string
 
 **Optional belt-and-braces:** product-widget fallback merge like Andrieus if bundle grants empty (not implemented).
+
+## Phase 3 (Nov 2026)
+
+1. **`npm run build:grants-daily-brief`** — wire brief aligned with open-scheme counting (shared with snapshot KPIs).
+2. **Pipeline manifest** — `build-grants-daily-brief` after `build:products-grants-bundle`.
+3. **Automation** — documented above; cron hook still **backlog** (manual build + commit until enabled).
 
 ---
 

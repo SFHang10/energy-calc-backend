@@ -53,7 +53,8 @@ Staff / scripts / review  →  Tier 1 canonical JSON  →  Tier 2 generators  �
 | Command | Output | When |
 |---------|--------|------|
 | `node product-grants-integrator.js` | `products-with-grants.json` | After **any** `schemes.json` change |
-| Merge / regen | `products-with-grants-and-collection.json` | When widget/deep dive uses collection bundle |
+| `npm run build:products-grants-bundle` | `products-with-grants-and-collection.json` | After integrator (widget + deep dive) |
+| `npm run build:grants-daily-brief` | `data/grants-daily-brief.json` | After **any** `schemes.json` change — Andrieus Grants Wire “As of” + headline (**Skills/grants-refresh-playbook.md** § Automation) |
 | `npm run build:deals-feed` | `data/deals-feed.json` | Weekly or after deals seeds/input |
 | `npm run build:agent-highlights` | `data/greenways-agent-highlights.json` | Weekly — powers sidebar **This week** nudge on all seven agents |
 | `npm run build:media-daily-brief` | `data/media-daily-brief.json` | After new news edition |
