@@ -47,11 +47,21 @@ function main() {
   const horizon = new Date(today);
   horizon.setDate(horizon.getDate() + 120);
 
+  const isOpenScheme = (scheme) => {
+    const status = String(scheme.status || 'active').toLowerCase();
+    if (status === 'expired' || status === 'retired' || status === 'paused') return false;
+    const deadline = parseDeadlineValue(scheme.deadline);
+    if (deadline) {
+      const deadlineDate = new Date(deadline);
+      if (!Number.isNaN(deadlineDate.getTime()) && deadlineDate < today) return false;
+    }
+    return true;
+  };
+
   const closingSoon = [];
   let active = 0;
   (Array.isArray(schemes) ? schemes : []).forEach((scheme) => {
-    const status = String(scheme.status || 'active').toLowerCase();
-    if (!scheme.status || status === 'active') active += 1;
+    if (isOpenScheme(scheme)) active += 1;
     const deadline = parseDeadlineValue(scheme.deadline);
     if (!deadline) return;
     const deadlineDate = new Date(deadline);
@@ -89,10 +99,8 @@ function main() {
         (curated.meta && curated.meta.disclaimer) ||
         'Catalogue deadlines are live from schemes.json. Coming-soon notes are curated until a full Andrieus refresh pipeline is live.'
     },
-    headline: (curated.headline && String(curated.headline).trim()) || autoHeadline,
-    bullets: Array.isArray(curated.bullets) && curated.bullets.length
-      ? curated.bullets
-      : [
+    headline: autoHeadline,
+    bullets: [
           {
             id: 'closing',
             kind: 'deadline',
@@ -104,6 +112,11 @@ function main() {
             id: 'action',
             kind: 'action',
             text: 'Open **Scheme Fit** for region + equipment shortlists, or Ask Andrieus to compare two schemes side by side.'
+          },
+          {
+            id: 'catalogue',
+            kind: 'catalogue',
+            text: `Greenways holds **${active}** open grants & schemes in catalogue (${Array.isArray(schemes) ? schemes.length : 0} rows incl. archive/paused) — same data as Scheme Fit and the restaurant portal.`
           }
         ],
     closingSoon: closingSoon.slice(0, 6),

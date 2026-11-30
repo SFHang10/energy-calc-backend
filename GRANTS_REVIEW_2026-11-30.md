@@ -24,9 +24,12 @@
 ```bash
 node product-grants-integrator.js
 npm run build:products-grants-bundle
+npm run build:grants-daily-brief
 npm run smoke:agent-links
 npm run smoke:agents-ask
 ```
+
+**Andrieus Grants Wire:** KPIs are live from `schemes.json` via `/api/grants-wire/snapshot`; headline, “As of” date, and `closingSoon` cards refresh with **`npm run build:grants-daily-brief`** after catalogue edits (until an automated daily job exists).
 
 ---
 
