@@ -7,6 +7,14 @@ const fs = require('fs');
 const path = require('path');
 
 const WIX_SITE_ID = process.env.WIX_SITE_ID || 'd9c9c6b1-f79a-49a3-8183-4c5a8e24a413';
+/** Consumer site first (marketplace embeds), then Buildings dashboard site. */
+const DEFAULT_WIX_VIDEO_SITE_IDS =
+  'cfa82ec2-a075-4152-9799-6a1dd5c01ef4,d9c9c6b1-f79a-49a3-8183-4c5a8e24a413';
+
+function getWixVideoSiteIds() {
+  const raw = process.env.WIX_VIDEO_SITE_IDS || process.env.WIX_SITE_ID || DEFAULT_WIX_VIDEO_SITE_IDS;
+  return [...new Set(String(raw).split(',').map((s) => s.trim()).filter(Boolean))];
+}
 const CATALOG_PATH = path.join(__dirname, '../data/wix-video-catalog.json');
 const YOUTUBE_CHANNELS_PATH = path.join(__dirname, '../data/wix-youtube-channels.json');
 
@@ -226,13 +234,13 @@ function getFallbackVideos() {
   ];
 }
 
-async function searchWixVideos(authToken, body) {
+async function searchWixVideos(authToken, body, siteId) {
   const response = await fetch('https://www.wixapis.com/site-media/v1/files/search', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: authToken,
-      'wix-site-id': WIX_SITE_ID
+      'wix-site-id': siteId || WIX_SITE_ID
     },
     body: JSON.stringify(body)
   });
@@ -255,37 +263,36 @@ async function fetchVideosFromWix() {
     return null;
   }
 
-  const searchBodies = [
-    {
-      mediaTypes: ['VIDEO'],
-      rootFolder: 'MEDIA_ROOT',
-      paging: { limit: 200 }
-    },
-    {
-      mediaTypes: ['VIDEO'],
-      rootFolder: 'MEDIA_ROOT',
-      siteId: WIX_SITE_ID,
-      paging: { limit: 200 }
-    }
-  ];
+  const searchBody = {
+    mediaTypes: ['VIDEO'],
+    rootFolder: 'MEDIA_ROOT',
+    paging: { limit: 100 }
+  };
 
-  for (const body of searchBodies) {
+  const merged = [];
+  const seen = new Set();
+
+  for (const siteId of getWixVideoSiteIds()) {
     try {
-      const videos = await searchWixVideos(authToken, body);
+      const videos = await searchWixVideos(authToken, searchBody, siteId);
       const playable = videos.filter((v) => v.videoUrl);
-      if (playable.length) {
-        console.log(`✅ Media Agent: loaded ${playable.length} Wix videos (site ${WIX_SITE_ID})`);
-        return playable;
+      for (const v of playable) {
+        const key = v.id || v.videoUrl;
+        if (key && seen.has(key)) continue;
+        if (key) seen.add(key);
+        merged.push({ ...v, wixSiteId: siteId });
       }
-      if (videos.length) {
-        console.log(`⚠️  Media Agent: Wix returned ${videos.length} videos but none had playable URLs`);
+      if (playable.length) {
+        console.log(`✅ Media Agent: loaded ${playable.length} Wix videos (site ${siteId})`);
+      } else if (videos.length) {
+        console.log(`⚠️  Media Agent: site ${siteId} returned ${videos.length} videos but none had playable URLs`);
       }
     } catch (error) {
-      console.error('❌ Media Agent: Wix video fetch attempt failed:', error.message);
+      console.error(`❌ Media Agent: Wix video fetch failed (site ${siteId}):`, error.message);
     }
   }
 
-  return null;
+  return merged.length ? merged : null;
 }
 
 async function getVideosForAgent() {
