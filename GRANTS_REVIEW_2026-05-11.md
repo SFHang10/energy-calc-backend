@@ -1,5 +1,11 @@
 # Grants and Schemes Review - 2026-05-11
 
+## Applied status (2026-11-30)
+
+**Q4 catalogue refresh:** see **`GRANTS_REVIEW_2026-11-30.md`** (81 schemes, integrator + bundle, CBAM/CEA/LIFE programme, Wallonia loans, ranking hygiene).
+
+---
+
 ## Applied status (2026-08-26)
 
 **Link + FR copy pass** on top of 2026-07-02 catalogue:

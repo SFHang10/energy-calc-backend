@@ -7,7 +7,7 @@ const {
   agentIntroParagraph,
   spokenSummary
 } = require('./greenways-agent-persona');
-const { toModuleItem, matchIntent } = require('./greenways-agent-shared');
+const { toModuleItem, matchIntent, schemeIsActionable } = require('./greenways-agent-shared');
 const { mergeModuleRow, enrichKnowledgeAnswer } = require('./greenways-content-modules');
 const { resolveGlossaryFromIntent, tryBuildGlossaryAnswer } = require('./greenways-sustainability-glossary');
 const { schemeFitDemo } = require('./greenways-module-demo');
@@ -332,7 +332,8 @@ function scoreScheme(scheme, question, profile = {}) {
 }
 
 function rankSchemes(schemes, question, profile, limit = 8) {
-  return schemes
+  const pool = (Array.isArray(schemes) ? schemes : []).filter((s) => schemeIsActionable(s));
+  return pool
     .map((s) => ({ scheme: s, score: scoreScheme(s, question, profile) }))
     .filter((row) => row.score > 0)
     .sort((a, b) => b.score - a.score)

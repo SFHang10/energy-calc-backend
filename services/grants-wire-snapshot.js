@@ -121,9 +121,19 @@ async function buildGrantsWireSnapshot() {
   const horizon = new Date(today);
   horizon.setDate(horizon.getDate() + 120);
 
-  (Array.isArray(schemes) ? schemes : []).forEach((scheme) => {
+  const isOpenScheme = (scheme) => {
     const status = String(scheme.status || 'active').toLowerCase();
-    if (!scheme.status || status === 'active') activeSchemes += 1;
+    if (status === 'expired' || status === 'retired' || status === 'paused') return false;
+    const deadline = parseDeadlineValue(scheme.deadline);
+    if (deadline) {
+      const deadlineDate = new Date(deadline);
+      if (!Number.isNaN(deadlineDate.getTime()) && deadlineDate < today) return false;
+    }
+    return true;
+  };
+
+  (Array.isArray(schemes) ? schemes : []).forEach((scheme) => {
+    if (isOpenScheme(scheme)) activeSchemes += 1;
 
     const region = String(scheme.region || 'other').toLowerCase();
     regions[region] = (regions[region] || 0) + 1;

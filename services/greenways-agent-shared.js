@@ -87,6 +87,23 @@ async function loadSchemes() {
   }
 }
 
+/** Open schemes for chat, Scheme Fit, and ranking (portals may still list expired rows). */
+function schemeIsActionable(scheme, refDate = new Date()) {
+  if (!scheme) return false;
+  const status = String(scheme.status || 'active').toLowerCase();
+  if (status === 'expired' || status === 'retired' || status === 'paused') return false;
+  if (scheme.deadline) {
+    const d = new Date(scheme.deadline);
+    if (!Number.isNaN(d.getTime())) {
+      const day = new Date(refDate);
+      day.setHours(0, 0, 0, 0);
+      d.setHours(0, 0, 0, 0);
+      if (d < day) return false;
+    }
+  }
+  return true;
+}
+
 function schemeHaystack(scheme) {
   return [
     scheme.title,
@@ -215,7 +232,8 @@ function scoreScheme(scheme, question, profile = {}) {
 }
 
 function rankSchemes(schemes, question, profile, limit = 8) {
-  return schemes
+  const pool = (Array.isArray(schemes) ? schemes : []).filter((s) => schemeIsActionable(s));
+  return pool
     .map((s) => ({ scheme: s, score: scoreScheme(s, question, profile) }))
     .filter((row) => row.score > 0)
     .sort((a, b) => b.score - a.score)
@@ -849,6 +867,7 @@ module.exports = {
   PORTAL_LINKS,
   loadIntentsFrom,
   loadSchemes,
+  schemeIsActionable,
   schemeHaystack,
   primaryLink,
   toSuggestion,
