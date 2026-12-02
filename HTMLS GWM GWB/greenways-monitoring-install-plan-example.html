@@ -42,16 +42,99 @@
     font-size: 0.92rem;
     margin-bottom: 18px;
   }
+  .hero {
+    position: relative;
+    margin: 0 0 18px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    line-height: 0;
+    background: #102018;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 17, 13, 0.32);
+    pointer-events: none;
+  }
   .hero-photo {
     display: block;
     width: 100%;
-    height: 240px;
-    object-fit: cover;
-    object-position: center 55%;
-    border-radius: 16px;
-    margin: 0 0 18px;
+    height: auto;
+    object-fit: contain;
+  }
+  .station-split {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .station-photo {
+    width: 100%;
+    border-radius: 12px;
     border: 1px solid var(--line);
     background: #f4f7f5;
+  }
+  .droppie-split { grid-template-columns: 1fr auto; }
+  .droppie-link { width: 168px; }
+  .droppie-mark {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    padding: 10px 8px;
+  }
+  .voice {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 0 0 12px;
+  }
+  .voice img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 2px solid rgba(201, 169, 97, 0.7);
+    flex: none;
+    background: #0b1611;
+  }
+  .voice p { margin: 0; }
+  .voice strong { font-family: var(--font); }
+  .why-band {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+  .why-stat {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.22);
+  }
+  .why-stat strong {
+    display: block;
+    font-family: var(--font);
+    font-size: 1.55rem;
+    color: var(--gold);
+    line-height: 1.1;
+  }
+  .why-stat span {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+  @media (max-width: 720px) {
+    .station-split { grid-template-columns: 1fr; }
+    .why-band { grid-template-columns: 1fr 1fr; }
   }
   header h1 {
     font-family: var(--font);
@@ -59,7 +142,13 @@
     line-height: 1.15;
     margin: 0 0 8px;
   }
-  .lede { color: var(--muted); margin: 0 0 18px; }
+  .lede { color: var(--text); margin: 0 0 8px; font-size: 1.05rem; }
+  .aim {
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  .close-links { margin: 0 0 14px; padding-left: 18px; }
+  .close-links li { margin-bottom: 6px; }
   .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
   .chip {
     border: 1px solid var(--line);
@@ -126,6 +215,39 @@
   .steps { margin: 0 0 12px; padding-left: 18px; }
   .steps li { margin-bottom: 6px; }
   footer { color: var(--muted); font-size: 0.82rem; }
+  .team-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    margin: 0 0 12px;
+  }
+  .team-row a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 62px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.72rem;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .team-row img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 2px solid rgba(201, 169, 97, 0.7);
+    background: #0b1611;
+  }
+  .consider { border-color: rgba(201, 169, 97, 0.45); }
+  .consider h3 {
+    font-family: var(--font);
+    font-size: 1rem;
+    margin: 4px 0 8px;
+  }
 </style>
 </head>
 <body>
@@ -133,17 +255,50 @@
   <div class="banner">
     Demo example. This is not a site survey, a quote, or a promise that a grant will be paid.
   </div>
-  <img
-    class="hero-photo"
-    src="/product-placement/Restuarants/Wok%20to%20Walk/chinese-wok-range-energy-water-saving.jpg"
-    alt="A clean three-burner commercial wok range, used as a pattern for your station"
-    width="1200"
-    height="240"
-  >
+  <div class="hero">
+    <img
+      class="hero-photo"
+      src="https://static.wixstatic.com/media/c123de_b3e1bcbbbf6d49c6b91ef1a361d807ba~mv2.jpg"
+      alt=""
+      width="1200"
+      height="220"
+    >
+  </div>
 
   <header>
     <h1>Here is your monitoring install plan</h1>
-    <p class="lede">Greenways has put this together for your restaurant, with the agents who will talk you through it. It shows what you can fit so you can see your gas, water and electricity use, which schemes you can ask about, and a note you can send.</p>
+    <p class="lede">For your restaurant, we are going to look at practical ways you can install energy monitoring in an efficient way.</p>
+    <div class="why-band" aria-label="Published examples, not your saving">
+      <div class="why-stat"><strong data-count="40">0</strong><span>% savings cited as possible</span></div>
+      <div class="why-stat"><strong data-count="65">0</strong><span>% in one hotel example</span></div>
+      <div class="why-stat"><strong data-count="377">0</strong><span>£k a year, that hotel example</span></div>
+      <div class="why-stat"><strong data-count="15">0</strong><span>% from submetering</span></div>
+    </div>
+    <div class="voice">
+      <img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="Edwardo" width="36" height="36">
+      <p><strong>Edwardo.</strong> Monitoring can save you money because a bill only shows the total. A reading shows refrigeration, cooking, and equipment left on when you are closed, so you can turn that waste down without changing service. Published guidance puts automatic monitoring and targeting at about 4–20% energy savings, with average cost reductions around 10–15%. A wider headline people cite is 10–40%. These figures count up from that guide. They are not your saving.</p>
+    </div>
+    <section>
+      <h2>People say this in print</h2>
+      <p>These are the published sources for the figures above. They are not a saving already measured in your kitchen.</p>
+      <ul class="steps">
+        <li><a href="https://www.carbontrust.com/resources/automatic-monitoring-and-targeting" target="_blank" rel="noopener">Carbon Trust — automatic monitoring and targeting</a> — the 4–20% savings and the 10–15% average cost reduction</li>
+        <li><a href="https://www.iea.org/reports/energy-efficiency-2023" target="_blank" rel="noopener">IEA Energy Efficiency 2023</a> — the wider 10–40% headline</li>
+        <li><a href="/greenways/energy-monitoring">Energy monitoring guide</a> and its <a href="/greenways/energy-monitoring-references#ref-em-11">reference list</a> — the same numbers, kept together</li>
+      </ul>
+    </section>
+    <section>
+      <div class="team-row">
+        <a href="/greenways/grants-agent"><img src="https://static.wixstatic.com/media/c123de_46943b6b1f8d41a59960fd8fdde4097b~mv2.png" alt="" width="46" height="46">Andrieus</a>
+        <a href="/greenways/finance-agent"><img src="https://static.wixstatic.com/media/c123de_63359ab891354966aa9ff792fe998677~mv2.png" alt="" width="46" height="46">Vincent</a>
+        <a href="/greenways/equipment-agent"><img src="https://static.wixstatic.com/media/c123de_126830b1fc224df880dfa37ec830620e~mv2.png" alt="" width="46" height="46">Artemis</a>
+        <a href="/greenways/deals-agent"><img src="https://static.wixstatic.com/media/c123de_c7cdbed4a4ee407289677a4f0079c1e5~mv2.png" alt="" width="46" height="46">Zara</a>
+        <a href="/greenways/media-agent"><img src="https://static.wixstatic.com/media/c123de_333c90ab8930465a98b503e1d24316b4~mv2.png" alt="" width="46" height="46">Cheryce</a>
+        <a href="/greenways/sustainable-products-agent"><img src="https://static.wixstatic.com/media/c123de_dc5b2e3e4aef4cc4b75c7b44888281bd~mv2.png" alt="" width="46" height="46">Zyanne</a>
+        <a href="/greenways/systems-agent"><img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="" width="46" height="46" style="object-position:center 28%">Edwardo</a>
+      </div>
+      <p>We will suggest what to fit first, so you can see your gas, water and electricity without cutting pipes before you need to. Then we will show you schemes you can ask about, and a short note you can send. Edwardo, Andrieus and Vincent each add their part below. You can speak with them as you go.</p>
+    </section>
     <div class="meta">
       <span class="chip">Demo example · Netherlands · your restaurant</span>
       <span class="chip">2 December 2026</span>
@@ -159,8 +314,19 @@
       </div>
     </div>
     <h2><span>01</span>What we can see in your kitchen</h2>
-    <p>Your station matches a three-hole commercial wok line: a stainless top, burners in a row, and taps along the back. Under the bench the gap is tight. The blue line there is your water. The copper run is your gas. Your electrical cupboard has a breaker board and a large switch. You also have a meter in a wooden cupboard. We still need a clear reading from that meter before we treat it as your gas total.</p>
-    <p>A public three-hole waterless wok is only a pattern for this shape: one gas inlet, a lever for each burner, a small water feed and a drain. It is not a claim about the brand in your kitchen.</p>
+    <div class="station-split">
+      <div>
+        <p>Your station matches a three-hole commercial wok line: a stainless top, burners in a row, and taps along the back. Under the bench the gap is tight. The blue line there is your water. The copper run is your gas. Your electrical cupboard has a breaker board and a large switch. You also have a meter in a wooden cupboard. We still need a clear reading from that meter before we treat it as your gas total.</p>
+        <p>The picture beside this is an example of that kind of station, not a photo of your brand. One gas inlet, a lever for each burner, a small water feed and a drain.</p>
+      </div>
+      <img
+        class="station-photo"
+        src="/product-placement/Restuarants/Wok%20to%20Walk/chinese-wok-range-energy-water-saving.jpg"
+        alt="Example of a three-burner commercial wok station"
+        width="480"
+        height="320"
+      >
+    </div>
   </section>
 
   <section>
@@ -264,12 +430,117 @@ Thank you.</div>
     </div>
     <h2><span>05</span>Your payback</h2>
     <p>When you have a price for the monitors, I can put that next to your bills and show you a simple payback. This demo example does not include a price, so I will not invent a saving for you.</p>
-    <p>You can talk to any of us in the portal. Edwardo stays with your layout, I stay with the money, and Andrieus stays with the scheme you choose to enquire about.</p>
+  </section>
+
+  <section>
+    <h2>What we suggest you do next</h2>
+    <p>For your restaurant, the efficient path is to read the meters you already have, add a sensor on each wok rather than cutting in new gas meters, and use plugs or a named circuit for electricity. Water starts with your existing meter. Alongside that, you can enquire about the schemes below. None of this is a quote, a survey, or a grant already awarded to you.</p>
+    <div class="voice">
+      <img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="Edwardo" width="36" height="36">
+      <p><strong>Edwardo.</strong> Read the meters you already have, put a sensor on each wok, and use plugs or a named circuit for electricity. Water starts with your existing meter. <a href="/greenways/systems-agent">Talk to me about the layout</a>.</p>
+    </div>
+    <div class="voice">
+      <img src="https://static.wixstatic.com/media/c123de_46943b6b1f8d41a59960fd8fdde4097b~mv2.png" alt="Andrieus" width="36" height="36">
+      <p><strong>Andrieus.</strong> These are the schemes I suggest you look at: <a href="https://business.gov.nl/subsidies-and-schemes/?subject=environmental-impact&subject=products-services-and-innovations&subject=international-business" target="_blank" rel="noopener">Business.gov.nl finder</a>, <a href="https://www.rvo.nl/subsidies-financiering/mia-vamil" target="_blank" rel="noopener">MIA and Vamil</a>, and <a href="https://www.rvo.nl/subsidies-financiering/dei" target="_blank" rel="noopener">DEI+</a>. <a href="/greenways/grants-agent">I can draft the enquiry with you</a>.</p>
+    </div>
+    <div class="voice">
+      <img src="https://static.wixstatic.com/media/c123de_63359ab891354966aa9ff792fe998677~mv2.png" alt="Vincent" width="36" height="36">
+      <p><strong>Vincent.</strong> When you have a price, I will put it next to your bills. <a href="/greenways/finance-agent">Talk to me about payback</a>.</p>
+    </div>
+    <p>When you are ready, send the note in this plan, or ask Andrieus to send it for you. We will stay with you from the first reading through to the scheme you choose.</p>
+  </section>
+
+  <section class="consider">
+    <p class="who">Also to consider · example only</p>
+    <h2>Replacement and recycling</h2>
+    <p>This sits after the monitoring plan. Once the readings show which equipment is worth changing, we can look at a more efficient version, a way to recycle what you take out, and schemes you can ask about for that spend. The figures below are examples from our recycling guide. They are not a price for your kitchen, and they are not money already earned.</p>
+
+    <div class="agent">
+      <img src="https://static.wixstatic.com/media/c123de_126830b1fc224df880dfa37ec830620e~mv2.png" alt="Artemis" width="54" height="54">
+      <div>
+        <strong><a href="/greenways/equipment-agent">Artemis</a></strong>
+        <span>Equipment · a more efficient version, once we know what is worth changing</span>
+      </div>
+    </div>
+    <h3>Possible replacements</h3>
+    <p>The station we can see is your gas wok line. An example of a more efficient version of that shape is a waterless wok burner, still one gas inlet and a lever per burner, with less water running while you cook. I would not order that from this page. We match it to your nameplate first.</p>
+    <p>The same look applies to other equipment once you send a photo: a more efficient fridge or freezer, or a lower-water dishwasher. <a href="/greenways/equipment-agent">Talk to me about replacements</a>.</p>
+
+    <div class="agent">
+      <img src="https://static.wixstatic.com/media/c123de_dc5b2e3e4aef4cc4b75c7b44888281bd~mv2.png" alt="Zyanne" width="54" height="54">
+      <div>
+        <strong><a href="/greenways/sustainable-products-agent">Zyanne</a></strong>
+        <span>Products and recycling · what you can do with equipment you take out</span>
+      </div>
+    </div>
+    <h3>Possible ways to recycle</h3>
+    <div class="station-split droppie-split">
+      <div>
+        <p>Small sorted streams from the kitchen — cooking oil, small electrical items, plastics, textiles — can go to a <a href="https://www.godroppie.com/nl" target="_blank" rel="noopener">Droppie</a> store in the Netherlands. You drop them in one visit and the Droppie app can pay a reward. That is the everyday route. Our <a href="/greenways/droppie-recycle">Droppie journey</a> shows the nearest store and what they take.</p>
+      </div>
+      <a class="droppie-link" href="https://www.godroppie.com/nl" target="_blank" rel="noopener">
+        <img
+          class="droppie-mark"
+          src="https://static.wixstatic.com/media/c123de_34f83a6d95934603b66452749e1de57c~mv2.jpeg"
+          alt="Droppie"
+          width="320"
+          height="120"
+        >
+      </a>
+    </div>
+    <p>A wok range or a large fridge is a different job. A gas station comes out with a fitter. After that, the recycling guide looks at reuse first, then a licensed scrap yard. In Amsterdam the guide lists yards such as EMR and HKS Metals as examples. It is not a list of who will collect your station. <a href="/greenways/recycling">Open the recycling guide</a>.</p>
+    <h3>Example money from recycling</h3>
+    <p>These ranges are in the guide for a typical appliance, such as a fridge. They are an illustration, not a quote for your wok line.</p>
+    <ul class="steps">
+      <li>Whole appliance to a licensed yard — about €10–€25.</li>
+      <li>A working unit or a working part reused — about €50–€180.</li>
+      <li>Droppie — a reward in the app for sorted streams, not a scrap price for a wok range.</li>
+    </ul>
+
+    <div class="agent">
+      <img src="https://static.wixstatic.com/media/c123de_46943b6b1f8d41a59960fd8fdde4097b~mv2.png" alt="Andrieus" width="54" height="54">
+      <div>
+        <strong><a href="/greenways/grants-agent">Andrieus</a></strong>
+        <span>Grants · schemes you can ask about if you replace or retrofit equipment</span>
+      </div>
+    </div>
+    <h3>Schemes for a replacement or a retrofit</h3>
+    <p><a href="https://www.rvo.nl/subsidies-financiering/mia-vamil" target="_blank" rel="noopener">MIA and Vamil</a> are the ones to ask about when the new asset is on the Dutch environmental list. That is a tax allowance, not a cheque, and it is not already awarded to you. A small swap may be too small for <a href="https://www.rvo.nl/subsidies-financiering/veki" target="_blank" rel="noopener">VEKI</a> or <a href="https://www.rvo.nl/subsidies-financiering/dei" target="_blank" rel="noopener">DEI+</a>. Ask before you spend time on those forms. <a href="/greenways/grants-agent">I can add this to your enquiry</a>.</p>
+
+    <div class="agent">
+      <img src="https://static.wixstatic.com/media/c123de_63359ab891354966aa9ff792fe998677~mv2.png" alt="Vincent" width="54" height="54">
+      <div>
+        <strong><a href="/greenways/finance-agent">Vincent</a></strong>
+        <span>Finance · I add this money only when the figures are yours</span>
+      </div>
+    </div>
+    <p>I will not put these example ranges into your payback. When you have a quote for the replacement, and a real scrap or Droppie figure for what you take out, I can set that next to the scheme you are asking about.</p>
   </section>
 
   <footer>
     Demo example. Edit HTMLS GWM GWB/greenways-monitoring-install-plan-example.html. Viewers of the Render link see the change after that file is pushed.
   </footer>
 </div>
+<script>
+(function () {
+  var nodes = document.querySelectorAll("[data-count]");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  nodes.forEach(function (el) {
+    var target = Number(el.getAttribute("data-count")) || 0;
+    if (reduce) {
+      el.textContent = String(target);
+      return;
+    }
+    var start = performance.now();
+    var dur = 900;
+    function tick(now) {
+      var t = Math.min(1, (now - start) / dur);
+      el.textContent = String(Math.round(target * t));
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
 </body>
 </html>
