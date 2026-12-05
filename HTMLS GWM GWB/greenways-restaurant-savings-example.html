@@ -103,9 +103,10 @@
   .agent a, .team-row a { color: inherit; text-decoration: none; }
   p { margin: 0 0 12px; }
   a { color: var(--green); }
-  a.btn {
+  a.btn, button.btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     margin: 0 8px 8px 0;
     padding: 8px 14px;
     border-radius: 999px;
@@ -117,13 +118,81 @@
     font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
+    white-space: nowrap;
+    flex: none;
+    cursor: pointer;
+    appearance: none;
   }
-  a.btn:hover { border-color: var(--gold); color: #fff; }
+  a.btn:hover, button.btn:hover { border-color: var(--gold); color: #fff; }
   p.actions { margin-bottom: 4px; }
-  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 12px; }
-  .gallery figure { margin: 0; }
-  .gallery img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; display: block; background: #102018; }
-  .gallery figcaption { color: var(--muted); font-size: 0.72rem; margin-top: 4px; line-height: 1.3; }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 12px; }
+  .shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.28);
+  }
+  .shot.is-open { border-color: rgba(201, 169, 97, 0.85); box-shadow: 0 0 0 1px rgba(201, 169, 97, 0.35); }
+  .shot-photo {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #102018;
+    cursor: pointer;
+    line-height: 0;
+  }
+  .shot-photo:focus-visible, .shot .btn:focus-visible, .project-close:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .shot img { width: 100%; height: 148px; object-fit: cover; display: block; }
+  .shot img.diagram, .project-photo.diagram { object-fit: contain; background: #f7f4ee; }
+  .shot figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 8px 10px; }
+  .shot strong { font-family: var(--font); font-size: 0.84rem; line-height: 1.25; }
+  .shot .place, .project .place { color: var(--muted); font-size: 0.74rem; line-height: 1.3; }
+  .shot .btn { margin: 4px 0 0; padding: 7px 10px; font-size: 0.8rem; }
+  .project {
+    display: none;
+    grid-template-columns: 240px 1fr;
+    margin: 0 0 14px;
+    border: 1px solid rgba(201, 169, 97, 0.55);
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(4, 10, 8, 0.72);
+  }
+  .project.is-open { display: grid; }
+  .project-photo { width: 100%; height: 100%; min-height: 210px; object-fit: cover; display: block; background: #102018; }
+  .project-body { position: relative; padding: 14px 14px 8px; }
+  .project-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border: 1px solid var(--line);
+    background: #143224;
+    color: #f4fff8;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-family: var(--font);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .project h3 { margin: 0 28px 4px 0; }
+  .project .place { margin: 0 0 8px; color: var(--gold); }
+  .project-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 10px; }
+  .project-stats div {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 6px 4px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.22);
+  }
+  .project-stats strong { display: block; font-family: var(--font); color: var(--gold); font-size: 0.92rem; line-height: 1.2; }
+  .project-stats span { display: block; margin-top: 3px; color: var(--muted); font-size: 0.68rem; line-height: 1.25; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
   .alt {
     border: 1px solid var(--line);
@@ -157,7 +226,7 @@
     background: #0b1611;
   }
   .kitchens {
-    background: linear-gradient(180deg, rgba(4, 10, 8, 0.97), rgba(2, 6, 5, 0.97));
+    background: linear-gradient(180deg, rgba(4, 10, 8, 0.52), rgba(2, 6, 5, 0.58));
   }
   .alt h3 { margin-top: 0; }
   .tag {
@@ -171,7 +240,7 @@
   }
   .tag.on { background: rgba(61, 214, 140, 0.16); color: var(--green); }
   .tag.off { background: rgba(201, 169, 97, 0.16); color: #f3e6c4; }
-  .team-row { display: flex; flex-wrap: wrap; gap: 10px 12px; margin: 0 0 12px; }
+  .team-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; margin: 0 0 12px; }
   .team-row a { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 62px; font-size: 0.72rem; text-align: center; line-height: 1.2; }
   .team-row img { width: 46px; height: 46px; }
   .member {
@@ -189,7 +258,9 @@
   li { margin-bottom: 6px; }
   footer { color: var(--muted); font-size: 0.82rem; }
   @media (max-width: 720px) {
-    .why-band, .case-band, .gallery, .split { grid-template-columns: 1fr 1fr; }
+    .why-band, .case-band, .gallery, .split, .project-stats { grid-template-columns: 1fr 1fr; }
+    .project.is-open { grid-template-columns: 1fr; }
+    .project-photo { height: 180px; min-height: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .why-stat.counted strong, .case-stat.counted strong { animation: none; }
@@ -230,29 +301,6 @@
       <a href="/greenways/systems-agent"><img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="" width="46" height="46" style="object-position:center 28%">Edwardo</a>
     </div>
     <p>We look at the equipment, the heating and cooling, the building shell, the water, and the monitoring. Then we show you who else has done a refurbishment, what the money looks like in published examples, and which schemes are worth an enquiry.</p>
-  </section>
-
-  <section class="kitchens">
-    <h2>Example kitchens</h2>
-    <p>Pictures of places that have already done this kind of work.</p>
-    <div class="gallery">
-      <figure>
-        <img src="https://static.wixstatic.com/media/c123de_f9c0cade510541d9a5953df184d442f8~mv2.jpeg" alt="The Jack Fairman, a JD Wetherspoon pub">
-        <figcaption>JD Wetherspoon, The Jack Fairman. One pub, then a chain.</figcaption>
-      </figure>
-      <figure>
-        <img src="https://static.wixstatic.com/media/c123de_e57c85ae1f0e4e59b2b6e1abece7df19~mv2.jpeg" alt="JD Wetherspoon chain rollout">
-        <figcaption>The same approach across 654 sites.</figcaption>
-      </figure>
-      <figure>
-        <img src="https://static.wixstatic.com/media/c123de_8d821ce59add4921b30bb0adf4cf5ff1~mv2.jpeg" alt="Whitbread hotels and restaurants">
-        <figcaption>Whitbread. Hotels and restaurant kitchens.</figcaption>
-      </figure>
-      <figure>
-        <img src="https://static.wixstatic.com/media/c123de_596dc7a3ad2b4111a77f15e6caeb9156~mv2.jpeg" alt="IKEA UK restaurant kitchens">
-        <figcaption>IKEA UK. Restaurant kitchens in the stores.</figcaption>
-      </figure>
-    </div>
   </section>
 
   <section>
@@ -308,8 +356,65 @@
       </div>
     </div>
     <h2><span>03</span>Retrofit</h2>
-    <p>Insulation, glazing, and the plant that serves the kitchen. I use the renovation pages for the building, and the deep dive when the change is a piece of equipment. This demo does not price a retrofit for a named address.</p>
-    <p class="actions"><a class="btn" href="/greenways/sustainable-renovations">Sustainable renovations</a><a class="btn" href="/greenways/insulation-guide">Insulation guide</a></p>
+    <p>Insulation and glazing are the building. The kitchen plant is a shorter list from the retrofit guide: four typical ranges, in pounds and euros as that guide publishes them. They depend on hours and energy prices. They are not a quote for this address. HVAC controls are in that same guide; a new heating or cooling system stays in the section above.</p>
+    <p>Open one to read the range.</p>
+    <div class="gallery" id="retrofit-gallery">
+      <figure class="shot" data-project="doors">
+        <button type="button" class="shot-photo" data-open="doors" aria-label="Cabinet doors" aria-expanded="false" aria-controls="retrofit-detail">
+          <img src="https://static.wixstatic.com/media/c123de_a0a3af107e40401780d5aab45d03d484~mv2.jpg" alt="Refrigeration cabinet with doors">
+        </button>
+        <figcaption>
+          <strong>Cabinet doors</strong>
+          <span class="place">Display fridges</span>
+          <button type="button" class="btn" data-open="doors" aria-expanded="false" aria-controls="retrofit-detail">See the range</button>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-project="burner">
+        <button type="button" class="shot-photo" data-open="burner" aria-label="Burner control" aria-expanded="false" aria-controls="retrofit-detail">
+          <img class="diagram" src="https://static.wixstatic.com/media/c123de_d6cffbff75784d379b1dfc4317450586~mv2.jpg" alt="Burner control unit">
+        </button>
+        <figcaption>
+          <strong>Burner control</strong>
+          <span class="place">Gas plant</span>
+          <button type="button" class="btn" data-open="burner" aria-expanded="false" aria-controls="retrofit-detail">See the range</button>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-project="economiser">
+        <button type="button" class="shot-photo" data-open="economiser" aria-label="Condensing economiser" aria-expanded="false" aria-controls="retrofit-detail">
+          <img class="diagram" src="https://static.wixstatic.com/media/c123de_b3071bdf434741a49cb06fe22a91e25e~mv2.jpg" alt="Boiler economiser">
+        </button>
+        <figcaption>
+          <strong>Economiser</strong>
+          <span class="place">If there is a boiler</span>
+          <button type="button" class="btn" data-open="economiser" aria-expanded="false" aria-controls="retrofit-detail">See the range</button>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-project="led">
+        <button type="button" class="shot-photo" data-open="led" aria-label="LED lighting" aria-expanded="false" aria-controls="retrofit-detail">
+          <img src="https://static.wixstatic.com/media/c123de_f5ea66e94bb949bc848e12e16b331c83~mv2.jpg" alt="LED lighting retrofit">
+        </button>
+        <figcaption>
+          <strong>LED lighting</strong>
+          <span class="place">Lamps in the building</span>
+          <button type="button" class="btn" data-open="led" aria-expanded="false" aria-controls="retrofit-detail">See the range</button>
+        </figcaption>
+      </figure>
+    </div>
+    <article class="project" id="retrofit-detail" hidden aria-live="polite">
+      <img class="project-photo" alt="">
+      <div class="project-body">
+        <button type="button" class="project-close">Close</button>
+        <h3 class="title"></h3>
+        <p class="place"></p>
+        <p class="copy"></p>
+        <div class="project-stats"></div>
+        <p class="actions">
+          <a class="btn guide" href="/HTMLs/Retrofit-Tabbed.html">Open the retrofit guide</a>
+          <a class="who" href="/greenways/equipment-agent"><img src="https://static.wixstatic.com/media/c123de_126830b1fc224df880dfa37ec830620e~mv2.png" alt="" width="28" height="28">Artemis</a>
+        </p>
+      </div>
+    </article>
+    <p class="actions"><a class="btn" href="/greenways/sustainable-renovations">Sustainable renovations</a><a class="btn" href="/greenways/insulation-guide">Insulation guide</a><a class="btn" href="/HTMLs/Retrofit-Tabbed.html">Open the retrofit guide</a></p>
   </section>
 
   <section>
@@ -326,8 +431,8 @@
     <div class="voice">
       <img src="https://static.wixstatic.com/media/c123de_c7cdbed4a4ee407289677a4f0079c1e5~mv2.png" alt="Zara" width="36" height="36">
       <p><strong>Zara.</strong> If a water or energy deal is live that week, I put it on the deals wire next to this lane. A deal is a current offer. It is not a saving already measured in your kitchen.</p>
-      <p class="actions"><a class="btn" href="/greenways/deals-hub">Open the deals hub</a></p>
     </div>
+    <p class="actions"><a class="btn" href="/greenways/deals-hub">Open the deals hub</a></p>
   </section>
 
   <section>
@@ -343,7 +448,7 @@
     <p class="actions"><a class="btn" href="/greenways/greenways-monitoring-install-plan-example.html">Open the monitoring example</a><a class="btn" href="/greenways/energy-monitoring">Read the monitoring guide</a></p>
   </section>
 
-  <section>
+  <section class="kitchens" id="refurbished">
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_333c90ab8930465a98b503e1d24316b4~mv2.png" alt="Cheryce" width="54" height="54">
       <div>
@@ -359,7 +464,63 @@
       <div class="case-stat"><strong data-count="9">0</strong><span>tonnes CO₂ at that pub, rounded</span></div>
       <div class="case-stat"><strong data-count="2">0</strong><span>year payback, about, in that case</span></div>
     </div>
-    <p>The Jack Fairman case is the €10,600 and about 9.3 tonnes. The 654 sites are the later Wetherspoon rollout. Payback in that pub case is 1.88 years, shown here as about 2.</p>
+    <p>The moving figures are the Wetherspoon cases: one pub, then 654 sites. The photos are those projects, plus two more kitchens. Open one to read the published detail.</p>
+    <div class="gallery" id="project-gallery">
+      <figure class="shot" data-project="fairman">
+        <button type="button" class="shot-photo" data-open="fairman" aria-label="The Jack Fairman" aria-expanded="false" aria-controls="project-detail">
+          <img src="https://static.wixstatic.com/media/c123de_f9c0cade510541d9a5953df184d442f8~mv2.jpeg" alt="The Jack Fairman, a JD Wetherspoon pub">
+        </button>
+        <figcaption>
+          <strong>The Jack Fairman</strong>
+          <span class="place">Horley, one pub</span>
+          <button type="button" class="btn" data-open="fairman" aria-expanded="false" aria-controls="project-detail">Project details</button>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-project="chain">
+        <button type="button" class="shot-photo" data-open="chain" aria-label="Wetherspoon chain" aria-expanded="false" aria-controls="project-detail">
+          <img src="https://static.wixstatic.com/media/c123de_e57c85ae1f0e4e59b2b6e1abece7df19~mv2.jpeg" alt="JD Wetherspoon chain rollout">
+        </button>
+        <figcaption>
+          <strong>Wetherspoon chain</strong>
+          <span class="place">654 sites, UK</span>
+          <button type="button" class="btn" data-open="chain" aria-expanded="false" aria-controls="project-detail">Project details</button>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-project="whitbread">
+        <button type="button" class="shot-photo" data-open="whitbread" aria-label="Whitbread" aria-expanded="false" aria-controls="project-detail">
+          <img src="https://static.wixstatic.com/media/c123de_8d821ce59add4921b30bb0adf4cf5ff1~mv2.jpeg" alt="Whitbread hotels and restaurants">
+        </button>
+        <figcaption>
+          <strong>Whitbread</strong>
+          <span class="place">Hotels and restaurants</span>
+          <button type="button" class="btn" data-open="whitbread" aria-expanded="false" aria-controls="project-detail">Project details</button>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-project="ikea">
+        <button type="button" class="shot-photo" data-open="ikea" aria-label="IKEA UK" aria-expanded="false" aria-controls="project-detail">
+          <img src="https://static.wixstatic.com/media/c123de_596dc7a3ad2b4111a77f15e6caeb9156~mv2.jpeg" alt="IKEA UK restaurant kitchens">
+        </button>
+        <figcaption>
+          <strong>IKEA UK</strong>
+          <span class="place">Kitchens in the stores</span>
+          <button type="button" class="btn" data-open="ikea" aria-expanded="false" aria-controls="project-detail">Project details</button>
+        </figcaption>
+      </figure>
+    </div>
+    <article class="project" id="project-detail" hidden aria-live="polite">
+      <img class="project-photo" id="project-photo" alt="">
+      <div class="project-body">
+        <button type="button" class="project-close" id="project-close">Close</button>
+        <h3 class="title" id="project-title"></h3>
+        <p class="place" id="project-place"></p>
+        <p class="copy" id="project-copy"></p>
+        <div class="project-stats" id="project-stats"></div>
+        <p class="actions">
+          <a class="btn guide" id="project-map" href="/greenways/sustainability-map">Open this project on the map</a>
+          <a class="who" href="/greenways/media-agent"><img src="https://static.wixstatic.com/media/c123de_333c90ab8930465a98b503e1d24316b4~mv2.png" alt="" width="28" height="28">Cheryce</a>
+        </p>
+      </div>
+    </article>
     <p class="actions"><a class="btn" href="/greenways/sustainability-map">Open the sustainability map</a></p>
   </section>
 
@@ -390,6 +551,158 @@
   <footer>Demo template. Edit HTMLS GWM GWB/greenways-restaurant-savings-example.html.</footer>
 </div>
 <script>
+(function () {
+  function bindShowcase(galleryId, detailId, items) {
+    var gallery = document.getElementById(galleryId);
+    var detail = document.getElementById(detailId);
+    if (!gallery || !detail) return;
+    var photo = detail.querySelector(".project-photo");
+    var title = detail.querySelector(".title");
+    var place = detail.querySelector(".place");
+    var copy = detail.querySelector(".copy");
+    var stats = detail.querySelector(".project-stats");
+    var guide = detail.querySelector(".guide");
+
+    function mark(id, open) {
+      gallery.querySelectorAll("[data-open]").forEach(function (btn) {
+        btn.setAttribute("aria-expanded", open && btn.getAttribute("data-open") === id ? "true" : "false");
+      });
+      gallery.querySelectorAll(".shot").forEach(function (shot) {
+        shot.classList.toggle("is-open", open && shot.getAttribute("data-project") === id);
+      });
+    }
+
+    function openItem(id) {
+      var item = items[id];
+      if (!item) return;
+      photo.src = item.img;
+      photo.alt = item.alt;
+      photo.classList.toggle("diagram", item.fit === "contain");
+      title.textContent = item.title;
+      place.textContent = item.place;
+      copy.textContent = item.copy;
+      guide.href = item.href;
+      guide.textContent = item.link;
+      stats.textContent = "";
+      item.stats.forEach(function (pair) {
+        var cell = document.createElement("div");
+        var strong = document.createElement("strong");
+        var span = document.createElement("span");
+        strong.textContent = pair[0];
+        span.textContent = pair[1];
+        cell.appendChild(strong);
+        cell.appendChild(span);
+        stats.appendChild(cell);
+      });
+      detail.hidden = false;
+      detail.classList.add("is-open");
+      mark(id, true);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        detail.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+
+    gallery.addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-open]");
+      if (!btn || !gallery.contains(btn)) return;
+      openItem(btn.getAttribute("data-open"));
+    });
+    detail.querySelector(".project-close").addEventListener("click", function () {
+      detail.hidden = true;
+      detail.classList.remove("is-open");
+      mark("", false);
+    });
+  }
+
+  var guide = "/HTMLs/Retrofit-Tabbed.html";
+  bindShowcase("retrofit-gallery", "retrofit-detail", {
+    doors: {
+      title: "Refrigeration doors or curtains",
+      place: "Display cabinets",
+      img: "https://static.wixstatic.com/media/c123de_a0a3af107e40401780d5aab45d03d484~mv2.jpg",
+      alt: "Refrigeration cabinet with doors",
+      copy: "Doors, strip curtains, or covers on an open display cabinet are the small retrofit in the guide. The published range is a 20–40% cut in that refrigeration load, often paid back in under a year. The cost band is £200–£1,000 a cabinet, about €230–€1,150. That is a typical range, not a price for your kitchen.",
+      stats: [["20–40%", "of that refrigeration load"], ["Under 1 year", "typical payback"], ["£200–£1,000", "a cabinet, UK"], ["€230–€1,150", "a cabinet, EU"]],
+      href: guide,
+      link: "Open the retrofit guide"
+    },
+    burner: {
+      title: "Burner control",
+      place: "Gas plant in the kitchen",
+      img: "https://static.wixstatic.com/media/c123de_d6cffbff75784d379b1dfc4317450586~mv2.jpg",
+      alt: "Burner control unit",
+      fit: "contain",
+      copy: "A burner control trims how much fuel the burner uses. The guide puts the typical saving at 5–7% of fuel, with payback around 2 years. The published cost band is £2,000–£10,000, about €2,300–€11,500. It depends on the hours and the fuel price. It is not a measured saving for this restaurant.",
+      stats: [["5–7%", "of fuel, typical"], ["About 2 years", "typical payback"], ["£2,000–£10,000", "UK cost band"], ["€2,300–€11,500", "EU cost band"]],
+      href: guide,
+      link: "Open the retrofit guide"
+    },
+    economiser: {
+      title: "Condensing economiser",
+      place: "Only where the site has a boiler",
+      img: "https://static.wixstatic.com/media/c123de_b3071bdf434741a49cb06fe22a91e25e~mv2.jpg",
+      alt: "Boiler economiser",
+      fit: "contain",
+      copy: "A condensing economiser takes heat from the boiler flue and uses it to pre-heat the water going back into the boiler. The guide’s typical figure is up to about 9% of boiler fuel, with payback written as 1–4 years. The cost band is £15,000–£50,000 and above, about €17,000–€58,000 and above. It applies where there is a boiler. It is not assumed for every restaurant.",
+      stats: [["Up to ~9%", "of boiler fuel"], ["1–4 years", "typical payback"], ["£15k–£50k+", "UK cost band"], ["€17k–€58k+", "EU cost band"]],
+      href: guide,
+      link: "Open the retrofit guide"
+    },
+    led: {
+      title: "LED lighting",
+      place: "Lamps already in the building",
+      img: "https://static.wixstatic.com/media/c123de_f5ea66e94bb949bc848e12e16b331c83~mv2.jpg",
+      alt: "LED lighting retrofit",
+      copy: "Replacing the lamps with LED is the small lighting retrofit in the guide. The typical cut is about 40–50% of the electricity those lamps use, with payback in 1–2 years. The published cost is £20–£60 a fitting, about €23–€69. That figure is for the lighting, not the whole building.",
+      stats: [["40–50%", "of that electricity"], ["1–2 years", "typical payback"], ["£20–£60", "a fitting, UK"], ["€23–€69", "a fitting, EU"]],
+      href: guide,
+      link: "Open the retrofit guide"
+    }
+  });
+
+  bindShowcase("project-gallery", "project-detail", {
+    fairman: {
+      title: "JD Wetherspoon — The Jack Fairman",
+      place: "Horley, Surrey",
+      img: "https://static.wixstatic.com/media/c123de_f9c0cade510541d9a5953df184d442f8~mv2.jpeg",
+      alt: "The Jack Fairman, a JD Wetherspoon pub",
+      copy: "The Jack Fairman in Horley is the published proof of concept. A kitchen ventilation control called CHEETAH was fitted there, and that result led to the 654-site rollout. The figures below are that published case. They are not a saving for your building.",
+      stats: [["€10,600", "a year, published"], ["36,167 kWh", "energy, published"], ["9.3 tonnes", "CO₂, published"], ["1.88 years", "payback, published"]],
+      href: "/greenways/sustainability-map?company=1",
+      link: "Open this project on the map"
+    },
+    chain: {
+      title: "JD Wetherspoon — the chain",
+      place: "654 sites, UK",
+      img: "https://static.wixstatic.com/media/c123de_e57c85ae1f0e4e59b2b6e1abece7df19~mv2.jpeg",
+      alt: "JD Wetherspoon chain rollout",
+      copy: "The published rollout covers 654 Wetherspoon sites and records more than 7 million kWh a year. The euro figure on the map is €1.72 million a year, with an average payback of 1.9 years. That is the chain, not one kitchen.",
+      stats: [["€1.72M", "a year, published"], ["7M+ kWh", "energy, published"], ["1,600 tonnes", "CO₂, published"], ["1.9 years", "average payback"]],
+      href: "/greenways/sustainability-map?company=2",
+      link: "Open this project on the map"
+    },
+    whitbread: {
+      title: "Whitbread",
+      place: "Premier Inn and Beefeater, UK",
+      img: "https://static.wixstatic.com/media/c123de_8d821ce59add4921b30bb0adf4cf5ff1~mv2.jpeg",
+      alt: "Whitbread hotels and restaurants",
+      copy: "Whitbread, which runs Premier Inn and Beefeater, uses the same ventilation control across hotel and restaurant kitchens. The map does not publish one hotel’s euro saving. It marks the result as portfolio-wide, and the payback as under 2 years.",
+      stats: [["Portfolio-wide", "saving, as published"], ["Multi-million kWh", "energy, as published"], ["Hundreds of tonnes", "CO₂, as published"], ["Under 2 years", "payback, as published"]],
+      href: "/greenways/sustainability-map?company=6",
+      link: "Open this project on the map"
+    },
+    ikea: {
+      title: "IKEA UK",
+      place: "Restaurant kitchens in the stores",
+      img: "https://static.wixstatic.com/media/c123de_596dc7a3ad2b4111a77f15e6caeb9156~mv2.jpeg",
+      alt: "IKEA UK restaurant kitchens",
+      copy: "IKEA UK uses the same kind of energy control in the commercial kitchens and the restaurants inside the stores. The map marks the euro saving as confidential, and the payback as about 2 years. There is no public euro figure to show here.",
+      stats: [["Confidential", "euro saving on the map"], ["High volume", "energy, as published"], ["Significant", "CO₂, as published"], ["About 2 years", "payback, as published"]],
+      href: "/greenways/sustainability-map?company=4",
+      link: "Open this project on the map"
+    }
+  });
+})();
 (function () {
   var nodes = document.querySelectorAll("[data-count]");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
