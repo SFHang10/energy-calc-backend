@@ -372,6 +372,30 @@
     100% { transform: translateY(28px); opacity: 0; }
   }
   .fold-toggle { margin: 0 0 8px; }
+  .demo-meters {
+    margin: 14px 0 4px;
+    padding: 12px 12px 8px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(8, 16, 12, 0.55);
+  }
+  .demo-meters header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 8px;
+  }
+  .demo-meters h2 { margin: 0; font-size: 1.05rem; }
+  .demo-meters header p { margin: 2px 0 0; color: var(--muted); font-size: 0.82rem; }
+  .gauge-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .gauge { text-align: center; padding: 4px 4px 6px; border-radius: 12px; background: rgba(0, 0, 0, 0.2); }
+  .gauge strong { display: block; font-family: var(--font); font-size: 0.85rem; }
+  .gauge svg { width: 86%; height: auto; display: block; margin: 0 auto; }
+  .gauge small { display: block; color: var(--muted); font-size: 0.75rem; }
+  .gauge .scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.65rem; padding: 0 8px; }
+  .arc { stroke-dasharray: 188.5; stroke-dashoffset: 72; }
+  .arc.water { stroke-dashoffset: 62; }
   .payback {
     margin: 0 0 12px;
     padding: 12px 12px 8px;
@@ -428,6 +452,7 @@
   @media (max-width: 720px) {
     .why-band, .case-band, .gallery, .split, .project-stats { grid-template-columns: 1fr 1fr; }
     .tiers, .compare, .bars { grid-template-columns: 1fr; }
+    .demo-meters header .chip, .gauge .scale { display: none; }
     .work-stage { min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px 10px 18px; }
     .work-layer { position: static; transform: none; width: 100%; }
     .work-beam, .work-packet { display: none; }
@@ -436,7 +461,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .why-stat.counted strong, .case-stat.counted strong,
-    .work-stage::before, .work-chip, .work-faces span, .work-beam, .work-packet { animation: none; }
+    .work-stage::before, .work-chip, .work-faces span, .work-beam, .work-packet,
+    .demo-meters animate, .demo-meters animateTransform { display: none; }
   }
 </style>
 </head>
@@ -503,6 +529,89 @@
           <span class="topic-chip">Equipment swap</span>
           <span class="topic-chip">Deals</span>
           <span class="topic-chip">Grants and subsidies</span>
+        </div>
+      </div>
+    </div>
+    <div class="demo-meters" aria-label="Demo meters for electricity, gas, and water">
+      <header>
+        <div>
+          <h2>The first check</h2>
+          <p>Demo only. An example of the view, not this restaurant’s meters.</p>
+        </div>
+        <span class="chip">Demo only</span>
+      </header>
+      <div class="gauge-row">
+        <div class="gauge">
+          <strong>Electricity</strong>
+          <svg viewBox="0 0 160 108" role="img" aria-label="Demo electricity gauge, about 62 percent of the daily cap">
+            <defs>
+              <linearGradient id="demo-elec" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3dd68c"/>
+                <stop offset="62%" stop-color="#e2b15a"/>
+                <stop offset="100%" stop-color="#d4654a"/>
+              </linearGradient>
+            </defs>
+            <path d="M 20 90 A 60 60 0 0 1 140 90" fill="none" stroke="#1a3526" stroke-width="10" stroke-linecap="round"/>
+            <path class="arc elec" d="M 20 90 A 60 60 0 0 1 140 90" fill="none" stroke="url(#demo-elec)" stroke-width="10" stroke-linecap="round">
+              <animate attributeName="stroke-dashoffset" values="84;58;84" dur="5.2s" repeatCount="indefinite"/>
+            </path>
+            <g transform="rotate(22 80 90)">
+              <animateTransform attributeName="transform" type="rotate" values="14 80 90;30 80 90;14 80 90" dur="5.2s" repeatCount="indefinite"/>
+              <line x1="80" y1="90" x2="80" y2="42" stroke="#3dd68c" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <circle cx="80" cy="90" r="4" fill="#3dd68c"/>
+            <text x="80" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#e8f0ec">62%</text>
+          </svg>
+          <small>136.1 / 220 kWh</small>
+          <div class="scale"><span>0%</span><span>Norm</span><span>High</span><span>Peak</span></div>
+        </div>
+        <div class="gauge">
+          <strong>Gas</strong>
+          <svg viewBox="0 0 160 108" role="img" aria-label="Demo gas gauge, about 62 percent of the daily cap">
+            <defs>
+              <linearGradient id="demo-gas" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e2b15a"/>
+                <stop offset="70%" stop-color="#d4923a"/>
+                <stop offset="100%" stop-color="#c65a00"/>
+              </linearGradient>
+            </defs>
+            <path d="M 20 90 A 60 60 0 0 1 140 90" fill="none" stroke="#2a2418" stroke-width="10" stroke-linecap="round"/>
+            <path class="arc gas" d="M 20 90 A 60 60 0 0 1 140 90" fill="none" stroke="url(#demo-gas)" stroke-width="10" stroke-linecap="round">
+              <animate attributeName="stroke-dashoffset" values="88;54;88" dur="6s" repeatCount="indefinite"/>
+            </path>
+            <g transform="rotate(22 80 90)">
+              <animateTransform attributeName="transform" type="rotate" values="12 80 90;32 80 90;12 80 90" dur="6s" repeatCount="indefinite"/>
+              <line x1="80" y1="90" x2="80" y2="42" stroke="#e2b15a" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <circle cx="80" cy="90" r="4" fill="#e2b15a"/>
+            <text x="80" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#fff0e0">62%</text>
+          </svg>
+          <small>37.4 / 60 m³</small>
+          <div class="scale"><span>0%</span><span>Norm</span><span>High</span><span>Peak</span></div>
+        </div>
+        <div class="gauge">
+          <strong>Water</strong>
+          <svg viewBox="0 0 160 108" role="img" aria-label="Demo water gauge, about 67 percent of the daily cap">
+            <defs>
+              <linearGradient id="demo-water" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7ec8ff"/>
+                <stop offset="55%" stop-color="#3aa7d4"/>
+                <stop offset="100%" stop-color="#0a6a8c"/>
+              </linearGradient>
+            </defs>
+            <path d="M 20 90 A 60 60 0 0 1 140 90" fill="none" stroke="#132a32" stroke-width="10" stroke-linecap="round"/>
+            <path class="arc water" d="M 20 90 A 60 60 0 0 1 140 90" fill="none" stroke="url(#demo-water)" stroke-width="10" stroke-linecap="round">
+              <animate attributeName="stroke-dashoffset" values="74;46;74" dur="5.6s" repeatCount="indefinite"/>
+            </path>
+            <g transform="rotate(31 80 90)">
+              <animateTransform attributeName="transform" type="rotate" values="22 80 90;40 80 90;22 80 90" dur="5.6s" repeatCount="indefinite"/>
+              <line x1="80" y1="90" x2="80" y2="42" stroke="#7ec8ff" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <circle cx="80" cy="90" r="4" fill="#7ec8ff"/>
+            <text x="80" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#e8fbff">67%</text>
+          </svg>
+          <small>2.0 / 3.0 m³</small>
+          <div class="scale"><span>0%</span><span>Norm</span><span>High</span><span>Peak</span></div>
         </div>
       </div>
     </div>
