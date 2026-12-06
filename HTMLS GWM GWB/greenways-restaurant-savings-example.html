@@ -243,6 +243,152 @@
   .tag.on { background: rgba(61, 214, 140, 0.16); color: var(--green); }
   .tag.off { background: rgba(201, 169, 97, 0.16); color: #f3e6c4; }
   .team-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; margin: 0 0 12px; }
+  .work-stage {
+    position: relative;
+    min-height: 332px;
+    margin: 4px 0 8px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: rgba(8, 16, 12, 0.55);
+    overflow: hidden;
+  }
+  .work-stage::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(from 120deg, transparent 0 65%, rgba(61, 214, 140, 0.08) 72%, transparent 82%);
+    animation: stage-swirl 28s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes stage-swirl { to { transform: rotate(360deg); } }
+  .work-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94%, 760px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 1;
+  }
+  .work-layer.top { top: 16px; }
+  .work-layer.mid { top: 118px; }
+  .work-layer.bot { bottom: 16px; }
+  .work-label {
+    font-family: var(--font);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .work-chip {
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(61, 214, 140, 0.55);
+    background: rgba(16, 32, 24, 0.9);
+    font-family: var(--font);
+    font-weight: 600;
+    animation: stage-float 4.5s ease-in-out infinite;
+  }
+  @keyframes stage-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .work-faces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; }
+  .work-faces span { width: 58px; text-align: center; font-size: 0.68rem; color: var(--muted); animation: stage-bob 2.6s ease-in-out infinite; }
+  .work-faces span:nth-child(2) { animation-delay: 0.12s; }
+  .work-faces span:nth-child(3) { animation-delay: 0.24s; }
+  .work-faces span:nth-child(4) { animation-delay: 0.36s; }
+  .work-faces span:nth-child(5) { animation-delay: 0.48s; }
+  .work-faces span:nth-child(6) { animation-delay: 0.6s; }
+  .work-faces span:nth-child(7) { animation-delay: 0.72s; }
+  .work-faces img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 2px solid rgba(201, 169, 97, 0.7);
+    background: #0b1611;
+    display: block;
+    margin: 0 auto 4px;
+  }
+  @keyframes stage-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .topic-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .topic-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(75, 140, 104, 0.45);
+    background: rgba(16, 32, 24, 0.75);
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .topic-chip.is-on {
+    border-color: rgba(201, 169, 97, 0.85);
+    background: #143224;
+    color: #f4fff8;
+  }
+  .work-beam {
+    position: absolute;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, transparent, rgba(61, 214, 140, 0.7), transparent);
+    animation: beam-pulse 1.4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .work-beam.a { top: 78px; height: 34px; }
+  .work-beam.b { top: 214px; height: 36px; }
+  .work-packet {
+    position: absolute;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: #7ec8ff;
+    box-shadow: 0 0 12px rgba(126, 200, 255, 0.8);
+    animation: packet-down 1.8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .work-packet.a { top: 78px; }
+  .work-packet.b { top: 214px; animation-delay: 0.4s; }
+  @keyframes beam-pulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 0.95; }
+  }
+  @keyframes packet-down {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(28px); opacity: 0; }
+  }
+  .fold-toggle { margin: 0 0 8px; }
+  .compare {
+    display: grid;
+    grid-template-columns: 148px 1fr;
+    gap: 12px;
+    margin: 0 0 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.18);
+  }
+  .compare img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; background: #102018; }
+  .compare h3 { margin-top: 0; }
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+  .bars small { display: block; color: var(--muted); font-size: 0.72rem; }
+  .bar { height: 8px; margin: 4px 0; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+  .bar span { display: block; height: 100%; background: #c9844a; }
+  .bar span.low { background: var(--green); }
   .team-row a { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 62px; font-size: 0.72rem; text-align: center; line-height: 1.2; }
   .team-row img { width: 46px; height: 46px; }
   .member {
@@ -261,12 +407,16 @@
   footer { color: var(--muted); font-size: 0.82rem; }
   @media (max-width: 720px) {
     .why-band, .case-band, .gallery, .split, .project-stats { grid-template-columns: 1fr 1fr; }
-    .tiers { grid-template-columns: 1fr; }
+    .tiers, .compare, .bars { grid-template-columns: 1fr; }
+    .work-stage { min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px 10px 18px; }
+    .work-layer { position: static; transform: none; width: 100%; }
+    .work-beam, .work-packet { display: none; }
     .project.is-open { grid-template-columns: 1fr; }
     .project-photo { height: 180px; min-height: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .why-stat.counted strong, .case-stat.counted strong { animation: none; }
+    .why-stat.counted strong, .case-stat.counted strong,
+    .work-stage::before, .work-chip, .work-faces span, .work-beam, .work-packet { animation: none; }
   }
 </style>
 </head>
@@ -283,10 +433,10 @@
     <div class="why-band" aria-label="Published examples, not this building">
       <div class="why-stat"><strong data-count="40">0</strong><span>% savings cited as possible</span></div>
       <div class="why-stat"><strong data-count="65">0</strong><span>% in one hotel example</span></div>
-      <div class="why-stat"><strong data-count="377">0</strong><span>£k a year, that hotel example</span></div>
+      <div class="why-stat"><strong data-count="377">0</strong><span>£k a year, about €434k</span></div>
       <div class="why-stat"><strong data-count="15">0</strong><span>% from submetering</span></div>
     </div>
-    <p class="aim">Sources for those four figures: <a href="https://www.iea.org/reports/energy-efficiency-2023" target="_blank" rel="noopener">IEA Energy Efficiency 2023</a>, <a href="https://www.carbontrust.com/resources/automatic-monitoring-and-targeting" target="_blank" rel="noopener">Carbon Trust monitoring and targeting</a>, and the <a href="/greenways/energy-monitoring-references">energy monitoring references</a>. The hotel figure is published in pounds.</p>
+    <p class="aim">Sources for those four figures: <a href="https://www.iea.org/reports/energy-efficiency-2023" target="_blank" rel="noopener">IEA Energy Efficiency 2023</a>, <a href="https://www.carbontrust.com/resources/automatic-monitoring-and-targeting" target="_blank" rel="noopener">Carbon Trust monitoring and targeting</a>, and the <a href="/greenways/energy-monitoring-references">energy monitoring references</a>. The hotel figure is published in pounds, about €434k. Where this report adds the other currency, that second figure is an approximate conversion at about €1.15 to £1, the same rate already used on the retrofit costs.</p>
     <div class="meta">
       <span class="chip">Demo template · a restaurant building</span>
       <span class="chip">4 December 2026</span>
@@ -304,9 +454,41 @@
       <a href="/greenways/systems-agent"><img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="" width="46" height="46" style="object-position:center 28%">Edwardo</a>
     </div>
     <p>We look at the equipment, the heating and cooling, the building shell, the water, and the monitoring. Then we show you who else has done a refurbishment, what the money looks like in published examples, and which schemes are worth an enquiry.</p>
+    <div class="work-stage" aria-label="The team working through this restaurant">
+      <div class="work-beam a" aria-hidden="true"></div>
+      <div class="work-beam b" aria-hidden="true"></div>
+      <div class="work-packet a" aria-hidden="true"></div>
+      <div class="work-packet b" aria-hidden="true"></div>
+      <div class="work-layer top">
+        <div class="work-label">This restaurant</div>
+        <div class="work-chip">A restaurant building</div>
+      </div>
+      <div class="work-layer mid">
+        <div class="work-label">The team working</div>
+        <div class="work-faces">
+          <span><img src="https://static.wixstatic.com/media/c123de_46943b6b1f8d41a59960fd8fdde4097b~mv2.png" alt="" width="42" height="42">Andrieus</span>
+          <span><img src="https://static.wixstatic.com/media/c123de_63359ab891354966aa9ff792fe998677~mv2.png" alt="" width="42" height="42">Vincent</span>
+          <span><img src="https://static.wixstatic.com/media/c123de_126830b1fc224df880dfa37ec830620e~mv2.png" alt="" width="42" height="42">Artemis</span>
+          <span><img src="https://static.wixstatic.com/media/c123de_c7cdbed4a4ee407289677a4f0079c1e5~mv2.png" alt="" width="42" height="42">Zara</span>
+          <span><img src="https://static.wixstatic.com/media/c123de_333c90ab8930465a98b503e1d24316b4~mv2.png" alt="" width="42" height="42">Cheryce</span>
+          <span><img src="https://static.wixstatic.com/media/c123de_dc5b2e3e4aef4cc4b75c7b44888281bd~mv2.png" alt="" width="42" height="42">Zyanne</span>
+          <span><img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="" width="42" height="42" style="object-position:center 28%">Edwardo</span>
+        </div>
+      </div>
+      <div class="work-layer bot">
+        <div class="work-label" id="topic-now">Looking at refurbishments</div>
+        <div class="topic-row" id="topic-row">
+          <span class="topic-chip is-on">Refurbishments</span>
+          <span class="topic-chip">Retrofitting</span>
+          <span class="topic-chip">Equipment swap</span>
+          <span class="topic-chip">Deals</span>
+          <span class="topic-chip">Grants and subsidies</span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section>
+  <section class="fold">
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_126830b1fc224df880dfa37ec830620e~mv2.png" alt="Artemis" width="54" height="54">
       <div>
@@ -315,7 +497,9 @@
       </div>
     </div>
     <h2><span>01</span>Electrical equipment</h2>
-    <p>I start with one high-use appliance and put two lists beside it. On the left, something already in the Greenways marketplace. On the right, the kind of alternative we would still add. The water and kitchen catalogues are still being filled, so the right-hand list will grow.</p>
+    <p>I start with one high-use appliance and put two lists beside it. On the left, something already in the Greenways marketplace. On the right, the kind of alternative we would still add.</p>
+    <button type="button" class="btn fold-toggle" aria-expanded="false" aria-controls="fold-01">Show this section</button>
+    <div class="fold-body" id="fold-01" hidden>
     <div class="split">
       <article class="alt">
         <span class="tag on">On the Greenways marketplace</span>
@@ -342,10 +526,23 @@
       <img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="Edwardo" width="36" height="36" style="object-position:center 28%">
       <p><strong>Edwardo.</strong> If the compressor is running most of the time, the guide treats that as a possible tired door seal. Very short cycles, under about 10 minutes, are the other warning. I would confirm either one on site before anyone replaces the machine.</p>
     </div>
+    <article class="compare">
+      <img src="https://static.wixstatic.com/media/c123de_60667601745843c7864da2c8dded6c33~mv2.jpeg" alt="Under-counter refrigerator">
+      <div>
+        <h3>BLIZZARD under-counter refrigerator</h3>
+        <p>An illustrative comparison from the alternatives page: a standard fridge beside this lower-running option. The page shows about €120, about £104, over six months. That is not a quote for this building, and it does not replace the Cliff 156 above.</p>
+        <div class="bars">
+          <div>Standard fridge<div class="bar"><span style="width:75%"></span></div><small>Higher running cost</small></div>
+          <div>Lower-energy option<div class="bar"><span class="low" style="width:45%"></span></div><small>Lower running cost</small></div>
+        </div>
+        <p class="actions"><a class="btn" href="/greenways/Energy%20Efficient%20Alt.html">Open the comparison page</a></p>
+      </div>
+    </article>
     <p class="actions"><a class="btn" href="/HTMLs/Greenways%20Data%20Capture.Html">Open the equipment data guide</a></p>
+    </div>
   </section>
 
-  <section>
+  <section class="fold">
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_126830b1fc224df880dfa37ec830620e~mv2.png" alt="Artemis" width="54" height="54">
       <div>
@@ -354,15 +551,30 @@
       </div>
     </div>
     <h2><span>02</span>HVAC</h2>
-    <p>I compare the system you have with a lower-energy replacement, then Edwardo says how you would watch it after it is in. The compare page is the module. A heat-pump or ventilation product is added to the marketplace card when that row is the one you are pricing.</p>
+    <p>I compare the system you have with a lower-energy replacement, then Edwardo says how you would watch it after it is in.</p>
+    <button type="button" class="btn fold-toggle" aria-expanded="false" aria-controls="fold-02">Show this section</button>
+    <div class="fold-body" id="fold-02" hidden>
     <p class="actions"><a class="btn" href="/greenways/hvac-compare">Open the HVAC comparison</a></p>
     <div class="voice">
       <img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="Edwardo" width="36" height="36" style="object-position:center 28%">
       <p><strong>Edwardo.</strong> After a new system is in, the useful reading is the one that shows it running when the restaurant is closed. The data guide would also watch refrigerant pressure, the filter, and air quality. Those checks sit with the monitoring lane below.</p>
     </div>
+    <article class="compare">
+      <img src="https://static.wixstatic.com/media/c123de_21e6c43aea614abd9659dfaffd43c192~mv2.jpeg" alt="Heat pump">
+      <div>
+        <h3>Ideal Ecomod 27kW</h3>
+        <p>An illustrative comparison from the alternatives page: traditional heating beside this heat pump. The page shows about €420, about £365, over six months. A priced system for this restaurant is added only when that is the row you are comparing.</p>
+        <div class="bars">
+          <div>Traditional heating<div class="bar"><span style="width:85%"></span></div><small>Higher running cost</small></div>
+          <div>Lower-energy option<div class="bar"><span class="low" style="width:40%"></span></div><small>Lower running cost</small></div>
+        </div>
+        <p class="actions"><a class="btn" href="/greenways/Energy%20Efficient%20Alt.html">Open the comparison page</a></p>
+      </div>
+    </article>
+    </div>
   </section>
 
-  <section>
+  <section class="fold">
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_126830b1fc224df880dfa37ec830620e~mv2.png" alt="Artemis" width="54" height="54">
       <div>
@@ -371,8 +583,10 @@
       </div>
     </div>
     <h2><span>03</span>Retrofit</h2>
-    <p>Insulation and glazing are the building. The kitchen plant is a shorter list from the retrofit guide: four typical ranges, in pounds and euros as that guide publishes them. They depend on hours and energy prices. They are not a quote for this address. HVAC controls are in that same guide; a new heating or cooling system stays in the section above.</p>
-    <p>Open one to read the range.</p>
+    <p>Insulation and glazing are the building. The kitchen plant is a shorter list from the retrofit guide: four typical ranges, in pounds and euros as that guide publishes them.</p>
+    <button type="button" class="btn fold-toggle" aria-expanded="false" aria-controls="fold-03">Show this section</button>
+    <div class="fold-body" id="fold-03" hidden>
+    <p>They depend on hours and energy prices. They are not a quote for this address. HVAC controls are in that same guide; a new heating or cooling system stays in the section above. Open one to read the range.</p>
     <div class="gallery" id="retrofit-gallery">
       <figure class="shot" data-project="doors">
         <button type="button" class="shot-photo" data-open="doors" aria-label="Cabinet doors" aria-expanded="false" aria-controls="retrofit-detail">
@@ -430,9 +644,10 @@
       </div>
     </article>
     <p class="actions"><a class="btn" href="/greenways/sustainable-renovations">Sustainable renovations</a><a class="btn" href="/greenways/insulation-guide">Insulation guide</a><a class="btn" href="/HTMLs/Retrofit-Tabbed.html">Open the retrofit guide</a></p>
+    </div>
   </section>
 
-  <section>
+  <section class="fold">
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_dc5b2e3e4aef4cc4b75c7b44888281bd~mv2.png" alt="Zyanne" width="54" height="54">
       <div>
@@ -441,7 +656,9 @@
       </div>
     </div>
     <h2><span>04</span>Water</h2>
-    <p>I look at the taps, the pre-rinse, and the warewasher. The water-saving list is still being filled, so this lane shows the finder and the way a result will appear, rather than a full shelf of products. A spray valve or a warewasher cycle is the usual first place.</p>
+    <p>I look at the taps, the pre-rinse, and the warewasher. The water-saving list is still being filled.</p>
+    <button type="button" class="btn fold-toggle" aria-expanded="false" aria-controls="fold-04">Show this section</button>
+    <div class="fold-body" id="fold-04" hidden>
     <p class="actions"><a class="btn" href="/greenways/water-saving-finder">Open the water saving finder</a></p>
     <div class="voice">
       <img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="Edwardo" width="36" height="36" style="object-position:center 28%">
@@ -451,10 +668,23 @@
       <img src="https://static.wixstatic.com/media/c123de_c7cdbed4a4ee407289677a4f0079c1e5~mv2.png" alt="Zara" width="36" height="36">
       <p><strong>Zara.</strong> If a water or energy deal is live that week, I put it on the deals wire next to this lane. A deal is a current offer. It is not a saving already measured in your kitchen.</p>
     </div>
+    <article class="compare">
+      <img src="https://static.wixstatic.com/media/c123de_1920364ad2814f059e1d683f45907d91~mv2.jpeg" alt="Commercial dishwasher">
+      <div>
+        <h3>Hobart FX-18-02</h3>
+        <p>An illustrative comparison from the alternatives page: a standard dishwasher beside this lower-running option. The page shows about €95, about £83, over six months. The water list is still being filled, so this is an example of the comparison, not a machine listed for this kitchen.</p>
+        <div class="bars">
+          <div>Standard dishwasher<div class="bar"><span style="width:70%"></span></div><small>Higher running cost</small></div>
+          <div>Lower-energy option<div class="bar"><span class="low" style="width:48%"></span></div><small>Lower running cost</small></div>
+        </div>
+        <p class="actions"><a class="btn" href="/greenways/Energy%20Efficient%20Alt.html">Open the comparison page</a></p>
+      </div>
+    </article>
     <p class="actions"><a class="btn" href="/greenways/deals-hub">Open the deals hub</a></p>
+    </div>
   </section>
 
-  <section>
+  <section class="fold">
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="Edwardo" width="54" height="54" style="object-position:center 28%">
       <div>
@@ -463,27 +693,31 @@
       </div>
     </div>
     <h2><span>05</span>Energy and sensors</h2>
-    <p>I start with the meters you already have, then a sensor on the equipment that runs all day. For a kitchen with a wok line, the worked example is the monitoring report: gas, water, and electricity, without treating a drawing as a measured survey.</p>
-    <p>The equipment data guide sets out three ways to start. The costs and payback bands are the guide’s own indicative figures, in pounds. They are not a quote for this kitchen.</p>
+    <p>I start with the meters you already have, then a sensor on the equipment that runs all day.</p>
+    <button type="button" class="btn fold-toggle" aria-expanded="false" aria-controls="fold-05">Show this section</button>
+    <div class="fold-body" id="fold-05" hidden>
+    <p>For a kitchen with a wok line, the worked example is the monitoring report: gas, water, and electricity, without treating a drawing as a measured survey.</p>
+    <p>The equipment data guide sets out three ways to start. The costs and payback bands are the guide’s own indicative figures, in pounds, with the euro beside each one. They are not a quote for this kitchen.</p>
     <div class="tiers">
       <article class="alt">
         <h3>Smart plug</h3>
-        <p>£15–£30 for one appliance. The guide writes the payback as 3–6 months. It logs power and energy. It does not add a temperature or door sensor.</p>
+        <p>£15–£30, about €17–€35, for one appliance. The guide writes the payback as 3–6 months. It logs power and energy. It does not add a temperature or door sensor.</p>
       </article>
       <article class="alt">
         <h3>Sensors on the equipment</h3>
-        <p>£200–£800 for a location. The guide writes the payback as 6–12 months. Temperature, door, flow, or vibration, with alerts.</p>
+        <p>£200–£800, about €230–€920, for a location. The guide writes the payback as 6–12 months. Temperature, door, flow, or vibration, with alerts.</p>
       </article>
       <article class="alt">
         <h3>A fuller install</h3>
-        <p>£500–£5,000. The guide writes the payback as 12–24 months. Several pieces of equipment, a dashboard, and someone to fit it.</p>
+        <p>£500–£5,000, about €575–€5,750. The guide writes the payback as 12–24 months. Several pieces of equipment, a dashboard, and someone to fit it.</p>
       </article>
     </div>
-    <p>The same guide uses a maintenance example: about £150 when the work is planned, £600 or more for an emergency call-out, and £1,000 or more if stock is lost. Those are examples, not this site’s bill.</p>
+    <p>The same guide uses a maintenance example: about £150 (about €170) when the work is planned, £600 or more (about €690) for an emergency call-out, and £1,000 or more (about €1,150) if stock is lost. Those are examples, not this site’s bill.</p>
     <p class="actions"><a class="btn" href="/greenways/greenways-monitoring-install-plan-example.html">Open the monitoring example</a><a class="btn" href="/greenways/energy-monitoring">Read the monitoring guide</a><a class="btn" href="/HTMLs/Greenways%20Data%20Capture.Html">Open the equipment data guide</a></p>
+    </div>
   </section>
 
-  <section class="kitchens" id="refurbished">
+  <section class="kitchens fold" id="refurbished">
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_333c90ab8930465a98b503e1d24316b4~mv2.png" alt="Cheryce" width="54" height="54">
       <div>
@@ -493,9 +727,11 @@
     </div>
     <h2><span>06</span>Places that have already refurbished</h2>
     <p>These figures are from published hospitality cases on the sustainability map. They count up so you can see the scale. They are not a forecast for your building.</p>
+    <button type="button" class="btn fold-toggle" aria-expanded="false" aria-controls="fold-06">Show this section</button>
+    <div class="fold-body" id="fold-06" hidden>
     <div class="case-band" aria-label="Published hospitality cases">
       <div class="case-stat"><strong data-count="654">0</strong><span>sites in one published rollout</span></div>
-      <div class="case-stat"><strong data-count="10600">0</strong><span>€ a year at one pub</span></div>
+      <div class="case-stat"><strong data-count="10600">0</strong><span>€ a year at one pub, about £9,200</span></div>
       <div class="case-stat"><strong data-count="9">0</strong><span>tonnes CO₂ at that pub, rounded</span></div>
       <div class="case-stat"><strong data-count="2">0</strong><span>year payback, about, in that case</span></div>
     </div>
@@ -557,9 +793,10 @@
       </div>
     </article>
     <p class="actions"><a class="btn" href="/greenways/sustainability-map">Open the sustainability map</a></p>
+    </div>
   </section>
 
-  <section>
+  <section class="fold">
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_63359ab891354966aa9ff792fe998677~mv2.png" alt="Vincent" width="54" height="54">
       <div>
@@ -568,11 +805,14 @@
       </div>
     </div>
     <h2><span>07</span>What the money looks like</h2>
-    <p>I keep today’s prices on the finance wire, in the same picture-led layout as the news pages. I only build your payback when the quote and the bill are yours. Until then, the moving figures above stay labelled as other people’s results.</p>
+    <p>I keep today’s prices on the finance wire. I only build your payback when the quote and the bill are yours.</p>
+    <button type="button" class="btn fold-toggle" aria-expanded="false" aria-controls="fold-07">Show this section</button>
+    <div class="fold-body" id="fold-07" hidden>
     <p class="actions"><a class="btn" href="/greenways/finance-wire">Open the finance wire</a></p>
     <div class="voice">
       <img src="https://static.wixstatic.com/media/c123de_46943b6b1f8d41a59960fd8fdde4097b~mv2.png" alt="Andrieus" width="36" height="36">
       <p><strong>Andrieus.</strong> For a Dutch restaurant I would ask about <a href="https://www.rvo.nl/subsidies-financiering/mia-vamil" target="_blank" rel="noopener">MIA and Vamil</a> when the new asset is on the environmental list. That is a tax allowance, not a cheque, and it is not already awarded. <a class="who" href="/greenways/grants-agent"><img src="https://static.wixstatic.com/media/c123de_46943b6b1f8d41a59960fd8fdde4097b~mv2.png" alt="" width="28" height="28">Andrieus</a> can draft the enquiry.</p>
+    </div>
     </div>
   </section>
 
@@ -586,6 +826,32 @@
   <footer>Demo template. Edit HTMLS GWM GWB/greenways-restaurant-savings-example.html.</footer>
 </div>
 <script>
+(function () {
+  var topics = ["Refurbishments", "Retrofitting", "Equipment swap", "Deals", "Grants and subsidies"];
+  var chips = document.querySelectorAll("#topic-row .topic-chip");
+  var label = document.getElementById("topic-now");
+  var topicIndex = 0;
+  function showTopic(index) {
+    chips.forEach(function (chip, i) { chip.classList.toggle("is-on", i === index); });
+    if (label) label.textContent = "Looking at " + topics[index].toLowerCase();
+  }
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && chips.length) {
+    setInterval(function () {
+      topicIndex = (topicIndex + 1) % topics.length;
+      showTopic(topicIndex);
+    }, 2800);
+  }
+  document.querySelectorAll(".fold-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var body = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!body) return;
+      var open = body.hidden;
+      body.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Hide this section" : "Show this section";
+    });
+  });
+})();
 (function () {
   function bindShowcase(galleryId, detailId, items) {
     var gallery = document.getElementById(galleryId);
@@ -701,8 +967,8 @@
       place: "Horley, Surrey",
       img: "https://static.wixstatic.com/media/c123de_f9c0cade510541d9a5953df184d442f8~mv2.jpeg",
       alt: "The Jack Fairman, a JD Wetherspoon pub",
-      copy: "The Jack Fairman in Horley is the published proof of concept. A kitchen ventilation control called CHEETAH was fitted there, and that result led to the 654-site rollout. The figures below are that published case. They are not a saving for your building.",
-      stats: [["€10,600", "a year, published"], ["36,167 kWh", "energy, published"], ["9.3 tonnes", "CO₂, published"], ["1.88 years", "payback, published"]],
+      copy: "The Jack Fairman in Horley is the published proof of concept. A kitchen ventilation control called CHEETAH was fitted there, and that result led to the 654-site rollout. The euro, energy, and payback below are that published case. The pound beside the euro is the approximate conversion. They are not a saving for your building.",
+      stats: [["€10,600", "a year, about £9,200"], ["36,167 kWh", "energy, published"], ["9.3 tonnes", "CO₂, published"], ["1.88 years", "payback, published"]],
       href: "/greenways/sustainability-map?company=1",
       link: "Open this project on the map"
     },
@@ -711,8 +977,8 @@
       place: "654 sites, UK",
       img: "https://static.wixstatic.com/media/c123de_e57c85ae1f0e4e59b2b6e1abece7df19~mv2.jpeg",
       alt: "JD Wetherspoon chain rollout",
-      copy: "The published rollout covers 654 Wetherspoon sites and records more than 7 million kWh a year. The euro figure on the map is €1.72 million a year, with an average payback of 1.9 years. That is the chain, not one kitchen.",
-      stats: [["€1.72M", "a year, published"], ["7M+ kWh", "energy, published"], ["1,600 tonnes", "CO₂, published"], ["1.9 years", "average payback"]],
+      copy: "The published rollout covers 654 Wetherspoon sites and records more than 7 million kWh a year. The euro figure on the map is €1.72 million a year, about £1.50 million, with an average payback of 1.9 years. That is the chain, not one kitchen.",
+      stats: [["€1.72M", "a year, about £1.50M"], ["7M+ kWh", "energy, published"], ["1,600 tonnes", "CO₂, published"], ["1.9 years", "average payback"]],
       href: "/greenways/sustainability-map?company=2",
       link: "Open this project on the map"
     },
