@@ -175,7 +175,8 @@
     }
     .search-btn:hover { filter: brightness(1.05); }
     .search-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .form-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
+    .finder-note { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
     @media (max-width: 720px) { .form-row { grid-template-columns: 1fr; } }
     .form-group label { display: block; font-size: 0.75rem; font-family: var(--mono); color: var(--muted); margin-bottom: 8px; letter-spacing: 0.08em; text-transform: uppercase; }
     .form-group select {
@@ -401,10 +402,12 @@
     </header>
 
     <section class="hero">
-      <h1>Find efficient equipment — with marketplace matches</h1>
+      <h1>Find efficient equipment</h1>
       <p>
-        Search uses the same <strong>equipment intelligence</strong> pipeline as the restaurant deep dive: Greenways Marketplace products are scored against your query,
-        with estimated savings vs a typical baseline for that equipment class. External “sustainable alternative” models appear when they match your category.
+        Each search has two lists. <strong>Greenways products</strong> are already listed.
+        <strong>Products not on Greenways yet</strong> stay in the catalogue until they are added.
+        A catalogue card names the place to get it when that place is known, and which details are still to fill.
+        Any euro figure is an illustrative sketch against a typical day for that equipment.
       </p>
     </section>
 
@@ -490,28 +493,8 @@
             <option value="Portugal">Portugal</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="budgetSelect">Budget lens</label>
-          <select id="budgetSelect">
-            <option value="any">No limit</option>
-            <option value="under €500">Under €500</option>
-            <option value="under €1,000">Under €1,000</option>
-            <option value="under €2,000">Under €2,000</option>
-            <option value="under €5,000">Under €5,000</option>
-            <option value="under €10,000">Under €10,000</option>
-          </select>
-        </div>
       </div>
-
-      <div class="section-label">Priorities (used in copy / filters later)</div>
-      <div class="pill-group" id="priorities">
-        <div class="pill active" onclick="togglePill(this)">Lowest price</div>
-        <div class="pill active" onclick="togglePill(this)">Best energy rating</div>
-        <div class="pill" onclick="togglePill(this)">Green / eco certified</div>
-        <div class="pill" onclick="togglePill(this)">EU Energy Label</div>
-        <div class="pill" onclick="togglePill(this)">Free delivery</div>
-        <div class="pill" onclick="togglePill(this)">Refurbished / open box</div>
-      </div>
+      <p class="finder-note">Setting and country are labels on this search. The lists follow the words you type. A search does not add an unfinished product to the catalogue.</p>
     </div>
 
     <div id="resultsMount"></div>
@@ -604,33 +587,44 @@
       el.classList.add('chosen');
     }
 
-    function togglePill(el) {
-      el.classList.toggle('active');
+    function matchesQuery(item) {
+      const blob = [item.name, item.brand, item.model, item.type, item.category, item.subcategory]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      const query = String(document.getElementById('productInput').value || '').toLowerCase();
+      const tokens = query.split(/[^a-z0-9]+/).filter((t) => t.length >= 4 && !/^(with|commercial|system|unit|machine)$/.test(t));
+      if (!tokens.length) return true;
+      return tokens.some((t) => blob.includes(t));
     }
 
-    function getActivePriorities() {
-      return Array.from(document.querySelectorAll('.pill.active')).map((p) => p.textContent).join(', ');
+    function keepCatalogProduct(item) {
+      if (!item) return false;
+      if (item.category === 'Discovery') return false;
+      if (item.enrichment && item.enrichment.statsStatus === 'pending') return false;
+      if (item.marketplaceStatus === 'listed' || item.promotedToProductId) return false;
+      return matchesQuery(item);
     }
 
-    async function fetchGrantCount(productId) {
-      if (!productId) return null;
-      try {
-        const res = await fetch(resolveApiUrl('/api/product-widget/' + encodeURIComponent(productId)), { headers: { Accept: 'application/json' } });
-        if (!res.ok) return null;
-        const data = await res.json();
-        if (!data.success || !data.product) return null;
-        const g = data.product.grants;
-        if (Array.isArray(g)) return g.length;
-        if (typeof g === 'string') {
-          try {
-            const p = JSON.parse(g);
-            return Array.isArray(p) ? p.length : null;
-          } catch (_) { return null; }
-        }
-        return null;
-      } catch (_) {
-        return null;
-      }
+    function gapLine(item) {
+      const gaps = [];
+      if (!item.imageUrl || !/^https?:/i.test(String(item.imageUrl))) gaps.push('a photo of this model');
+      const status = item.enrichment && item.enrichment.statsStatus;
+      if (status && status !== 'verified') gaps.push('a checked use figure');
+      if (!(item.whereToBuy && item.whereToBuy.url)) gaps.push('a place to get it');
+      if (!Array.isArray(item.grants) || !item.grants.length) gaps.push('a scheme match');
+      if (!gaps.length) return '';
+      return 'Still to fill for a deep dive: ' + gaps.join(', ') + '.';
+    }
+
+    function sketchLine(savings) {
+      const eur = Number(savings && savings.annualEstimatedCostSavedEur || 0);
+      const kwh = Number(savings && savings.annualEnergySavedKwh || 0);
+      if (!(eur > 0) && !(kwh > 0)) return '';
+      let line = 'Illustrative sketch vs a typical day for this equipment type';
+      if (eur > 0) line += ': about €' + Math.round(eur) + ' a year';
+      if (kwh > 0) line += (eur > 0 ? ', about ' : ': about ') + Math.round(kwh) + ' kWh a year';
+      return line + '.';
     }
 
     function marketplaceHref(id) {
@@ -651,70 +645,57 @@
       );
     }
 
-    function formatConsumerInsightHtml(consumer) {
-      if (!consumer || !consumer.runningCost) return '';
-      const rc = consumer.runningCost;
-      const pd = consumer.productDaily || {};
-      const dailyStr = Number(pd.electricityKwh || 0).toFixed(1) + ' kWh · ' + Number(pd.waterLitres || 0).toFixed(0) + ' L · ' + Number(pd.gasKwh || 0).toFixed(1) + ' gas-kWh';
-      const cost1m = Math.round(Number(rc.productEurPerMonth) || 0);
-      const sav1m = Math.round(Number(rc.eurSavedVsBaselinePerMonth) || 0);
-      return (
-        '<div class="consumer-block">' +
-        '<p class="consumer-headline">' + esc(consumer.headline || '') + '</p>' +
-        '<div class="consumer-metrics">Cost (1m): <strong>€' + esc(String(cost1m)) + '</strong> &nbsp; Savings vs baseline (1m): <strong>€' + esc(String(sav1m)) + '</strong></div>' +
-        '<div class="consumer-daily">Daily (modelled): ' + esc(dailyStr) + '</div>' +
-        '</div>'
-      );
-    }
-
-    function renderPcardMarketplace(item, grantCount) {
-      const savings = item.savings || {};
+    function renderPcardMarketplace(item) {
       const href = marketplaceHref(item.id);
       const img = item.imageUrl || PLACEHOLDER_MARKET;
-      const grantLine = grantCount != null ? '<strong>' + esc(String(grantCount)) + '</strong> linked funding hints in catalogue' : 'Open product page for grants and full specs';
+      const sketch = sketchLine(item.savings);
+      const photoNote = item.imageUrl ? '' : 'Stand-in photo, not this model.<br/>';
       return (
         '<article class="pcard marketplace">' +
           '<img class="pcard-img" src="' + esc(img) + '" alt="" loading="lazy" onerror="this.src=\'' + PLACEHOLDER_MARKET + '\'" />' +
-          '<div class="pcard-type"><span class="dot"></span>Greenways marketplace</div>' +
-          '<span class="pcard-badge marketplace">Match score · ' + esc(String(item.score ?? '—')) + '</span>' +
+          '<div class="pcard-type"><span class="dot"></span>Greenways product</div>' +
           '<div class="pcard-title">' + esc(item.name) + '</div>' +
           '<div class="pcard-sub">' + esc(item.brand || '') + (item.model ? ' · ' + esc(item.model) : '') + (item.category ? ' · ' + esc(item.category) : '') + '</div>' +
-          formatConsumerInsightHtml(item.consumer) +
           '<div class="pcard-metrics">' +
-            'Est. annual savings vs baseline: <strong>€' + esc(Number(savings.annualEstimatedCostSavedEur || 0).toFixed(0)) + '</strong><br/>' +
-            'Energy · <strong>' + esc(Number(savings.annualEnergySavedKwh || 0).toFixed(0)) + '</strong> kWh/yr · Water · <strong>' + esc(Number(savings.annualWaterSavedLitres || 0).toFixed(0)) + '</strong> L/yr<br/>' +
-            grantLine +
+            photoNote +
+            (sketch ? esc(sketch) + '<br/>' : '') +
+            'Scheme matches are on the product page. A match is not an award.' +
           '</div>' +
           '<div class="btn-row">' +
             '<a class="btn-sm primary" href="' + esc(href) + '" target="' + marketplaceOpenTarget() + '" rel="noopener noreferrer">Open product page</a>' +
             shortlistBtnHtml(item) +
           '</div>' +
-          '<div class="pcard-foot"><a href="' + esc(href) + '" target="' + marketplaceOpenTarget() + '" rel="noopener noreferrer">Marketplace</a><span>Energy Efficient Alternatives · <a href="/greenways/etl" target="_blank" rel="noopener noreferrer">Find out more on Energy Efficient Equipment</a></span></div>' +
+          '<div class="pcard-foot"><a href="' + esc(href) + '" target="' + marketplaceOpenTarget() + '" rel="noopener noreferrer">Greenways product page</a></div>' +
         '</article>'
       );
     }
 
     function renderPcardExternal(item) {
-      const savings = item.savings || {};
       const img = item.imageUrl || PLACEHOLDER_EXT;
-      const encSavings = encodeURIComponent(JSON.stringify(savings));
+      const buy = item.whereToBuy && item.whereToBuy.url ? item.whereToBuy : null;
+      const encSavings = encodeURIComponent(JSON.stringify(item.savings || {}));
       const encName = encodeURIComponent(item.name || '');
       const encBrand = encodeURIComponent(item.brand || '');
       const encModel = encodeURIComponent(item.model || '');
       const encType = encodeURIComponent(item.type || '');
       const encCatalogId = encodeURIComponent(item.id || '');
+      const sketch = sketchLine(item.savings);
+      const gaps = gapLine(item);
+      const photoNote = item.imageUrl ? '' : 'Stand-in photo, not this model.<br/>';
+      const buyLink = buy
+        ? '<a href="' + esc(buy.url) + '" target="_blank" rel="noopener noreferrer">Where to get it →</a>'
+        : '<span>Place to get it still to add</span>';
       return (
         '<article class="pcard external">' +
           '<img class="pcard-img" src="' + esc(img) + '" alt="" loading="lazy" onerror="this.src=\'' + PLACEHOLDER_EXT + '\'" />' +
-          '<div class="pcard-type"><span class="dot"></span>Sustainable alternative</div>' +
-          '<span class="pcard-badge external">Research pick</span>' +
+          '<div class="pcard-type"><span class="dot"></span>Not on Greenways yet</div>' +
           '<div class="pcard-title">' + esc(item.name) + '</div>' +
           '<div class="pcard-sub">' + esc(item.brand || '') + (item.model ? ' · ' + esc(item.model) : '') + '</div>' +
-          formatConsumerInsightHtml(item.consumer) +
           '<div class="pcard-metrics">' +
+            photoNote +
             (item.summary ? esc(item.summary) + '<br/><br/>' : '') +
-            'Est. annual savings vs baseline: <strong>€' + esc(Number(savings.annualEstimatedCostSavedEur || 0).toFixed(0)) + '</strong> · ' +
-            '<strong>' + esc(Number(savings.annualEnergySavedKwh || 0).toFixed(0)) + '</strong> kWh/yr' +
+            (sketch ? esc(sketch) + '<br/>' : '') +
+            (gaps ? esc(gaps) : '') +
           '</div>' +
           '<div class="btn-row">' +
             '<button type="button" class="btn-sm" data-intake ' +
@@ -722,7 +703,7 @@
               'Suggest for Greenways' +
             '</button>' +
           '</div>' +
-          '<div class="pcard-foot"><span>Not listed · intake</span></div>' +
+          '<div class="pcard-foot">' + buyLink + (buy && buy.label ? '<span>' + esc(buy.label) + '</span>' : '') + '</div>' +
         '</article>'
       );
     }
@@ -769,8 +750,6 @@
       }
       const setting = document.getElementById('settingType').value;
       const country = document.getElementById('countrySelect').value;
-      const budget = document.getElementById('budgetSelect').value;
-      const priorities = getActivePriorities();
       const btn = document.getElementById('searchBtn');
       const mount = document.getElementById('resultsMount');
 
@@ -795,7 +774,7 @@
         electricityRateEurPerKwh: '0.30',
         gasRateEurPerKwh: '0.11',
         waterRateEurPerLitre: '0.0025',
-        persistCatalog: '1',
+        persistCatalog: '0',
         finderSource: 'sustainable_product_deal_finder',
         country: country
       });
@@ -807,36 +786,30 @@
           throw new Error(payload.message || 'Could not load alternatives.');
         }
 
-        const marketplaceItems = Array.isArray(payload.marketplaceMatches) ? payload.marketplaceMatches : [];
-        const externalItems = Array.isArray(payload.externalAlternatives) ? payload.externalAlternatives : [];
-
-        const grantCounts = await Promise.all(
-          marketplaceItems.slice(0, 6).map((it) => fetchGrantCount(it.id))
-        );
+        const marketplaceItems = (Array.isArray(payload.marketplaceMatches) ? payload.marketplaceMatches : []).filter(matchesQuery);
+        const externalItems = (Array.isArray(payload.externalAlternatives) ? payload.externalAlternatives : []).filter(keepCatalogProduct);
 
         let html = '<div class="meta-strip">';
-        html += '<div class="meta-tile"><div class="k">Query</div><div class="v">' + esc(product) + '</div><div class="k" style="margin-top:10px">' + esc(eqType) + ' · ' + esc(settingLabel) + '</div></div>';
-        html += '<div class="meta-tile"><div class="k">Market</div><div class="v">' + esc(country) + '</div><div class="k" style="margin-top:10px">Budget lens: ' + esc(budget) + '</div></div>';
-        html += '<div class="meta-tile"><div class="k">Baseline model</div><div class="v">~' + esc(String(baseline.actualDailyKwh)) + ' kWh/day</div><div class="k" style="margin-top:10px">Priorities: ' + esc(priorities || '—') + '</div></div>';
-        if (payload.catalogPersisted && payload.catalogPersisted.total) {
-          html += '<div class="meta-tile"><div class="k">Catalog</div><div class="v">' + esc(String(payload.catalogPersisted.total)) + ' saved</div><div class="k" style="margin-top:10px">Matches feed decision matrix suggestions</div></div>';
-        }
+        html += '<div class="meta-tile"><div class="k">Search</div><div class="v">' + esc(product) + '</div><div class="k" style="margin-top:10px">' + esc(eqType) + ' · ' + esc(settingLabel) + '</div></div>';
+        html += '<div class="meta-tile"><div class="k">Country label</div><div class="v">' + esc(country) + '</div><div class="k" style="margin-top:10px">Label on this search</div></div>';
+        html += '<div class="meta-tile"><div class="k">Sketch day</div><div class="v">~' + esc(String(baseline.actualDailyKwh)) + ' kWh</div><div class="k" style="margin-top:10px">Typical day for this type, not a meter reading</div></div>';
+        html += '<div class="meta-tile"><div class="k">Greenways</div><div class="v">' + esc(String(marketplaceItems.length)) + '</div><div class="k" style="margin-top:10px">Not listed yet · ' + esc(String(externalItems.length)) + '</div></div>';
         html += '</div>';
 
         html += '<div class="results-columns">';
-        html += '<div><div class="col-head"><h2>Greenways Marketplace</h2><p>Same scoring as equipment deep dive — open any card for full specs, grants, and purchase flow.</p></div>';
+        html += '<div><div class="col-head"><h2>Greenways products</h2><p>Already listed. Today this is the ETL catalogue. A product from the other list appears here after it is added.</p></div>';
         if (marketplaceItems.length) {
           html += '<div class="cards-grid">';
-          marketplaceItems.forEach((it, i) => {
-            html += renderPcardMarketplace(it, grantCounts[i]);
+          marketplaceItems.forEach((it) => {
+            html += renderPcardMarketplace(it);
           });
           html += '</div>';
         } else {
-          html += '<div class="empty-box">No catalogue products matched these tokens yet. Try a shorter phrase (e.g. “undercounter fridge”) or browse the <a href="./product-page-v2-marketplace.html" style="color:var(--blue)">marketplace</a>.</div>';
+          html += '<div class="empty-box">No listed product matched these words yet.</div>';
         }
         html += '</div>';
 
-        html += '<div><div class="col-head"><h2>Sustainable alternatives</h2><p>Curated efficient models outside the live catalogue — suggest one if you want it reviewed for listing.</p></div>';
+        html += '<div><div class="col-head"><h2>Products not on Greenways yet</h2><p>From the sustainable catalogue. The link is the place to get it. Suggest for Greenways keeps it on the list to add later.</p></div>';
         if (externalItems.length) {
           html += '<div class="cards-grid">';
           externalItems.forEach((it) => {
@@ -844,7 +817,7 @@
           });
           html += '</div>';
         } else {
-          html += '<div class="empty-box">No external archetypes matched this type and query. Adjust wording or pick a quick category.</div>';
+          html += '<div class="empty-box">No catalogue product matched these words yet. Unfinished search rows stay off this list.</div>';
         }
         html += '</div></div>';
 

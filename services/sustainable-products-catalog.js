@@ -62,6 +62,7 @@ function toExternalAlternativeRow(product) {
     subcategory: product.subcategory || null,
     summary: product.summary || '',
     imageUrl: product.imageUrl || null,
+    whereToBuy: product.whereToBuy && product.whereToBuy.url ? product.whereToBuy : null,
     utilityProfile: {
       dailyKwh: Number(profile.dailyKwh) || 0,
       dailyWaterLitres: Number(profile.dailyWaterLitres) || 0,

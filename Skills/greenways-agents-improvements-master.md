@@ -135,11 +135,11 @@
 
 ## Note to return to (9 Dec 2026) — feeds, modules, marketplace pictures
 
-Saved so this can be picked up later. Not started. One chapter on this list, three lanes. One item at a time. Do not open every HTML file first. Wires and desks are frames; do not re-list them as incomplete unless a specific gap is known.
+Saved so this can be picked up later. Water finder and the sustainable product finder first slices are done. One chapter on this list, three lanes. One item at a time. Do not open every HTML file first. Wires and desks are frames; do not re-list them as incomplete unless a specific gap is known.
 
 ### Lane 1 — Feeds
 
-- **Zara deals:** weekly input still empty. Add rows, then `npm run build:deals-feed`.
+- **Zara deals:** weekly product input is the October spotlights. Energy lane also shows Pricewise, ACM, Ofgem, and MoneySavingExpert as saved routes (10 Dec 2026). Rebuild with `npm run build:deals-feed` after the next weekly rows.
 - **Andrieus schemes:** edit `schemes.json`, then regenerate the product-grants export.
 - **Vincent:** finance prices and the energy ticker.
 - **Cheryce:** news editions.
@@ -150,8 +150,8 @@ Saved so this can be picked up later. Not started. One chapter on this list, thr
 Each row needs one line for what finished means before the build starts.
 
 - **Site energy reading** (`site-energy-reading`): UK live. EU stays a zone benchmark until an ENTSO-E key is set.
-- **Water saving finder** (`water-saving-finder`): 10 Dec 2026. Two lanes on each type — **Greenways products** (listed; ETL today, catalogue products join after they are listed) and **Products not on Greenways yet** (sustainable catalogue). Not-yet cards name the deep-dive gaps still to fill, link to a real place to get the product (manufacturer or shop, not a Greenways sale), and can be suggested for listing. Loose searches do not write unfinished rows. Showerheads, washers, rainwater, meters, and greywater are still empty. Grants stay on `schemes.json`. Calculator stays the labelled sketch.
-- **Sustainable product finder** (`sustainable-product-finder`): same catalogue gap.
+- **Water saving finder** (`water-saving-finder`): 10 Dec 2026. Two lanes on each type — **Greenways products** (listed; ETL today, catalogue products join after they are listed) and **Products not on Greenways yet** (sustainable catalogue). Not-yet cards name the deep-dive gaps still to fill, link to a real place to get the product (manufacturer or shop, not a Greenways sale), and can be suggested for listing. Loose searches do not write unfinished rows. Showerheads, washers, rainwater, meters, and greywater are still empty. Grants stay on `schemes.json`. Calculator stays the labelled sketch. The deals feed MEIKO line matches the finder: about 2.6 L of fresh water per wash cycle.
+- **Sustainable product finder** (`sustainable-product-finder`): 10 Dec 2026. Same two lists as the water finder. Searches do not write unfinished catalogue rows. Discovery rows with stats still pending stay off the list. A catalogue card shows where to get it when that link exists, and names the deep-dive gaps still to fill. Euro figures stay an illustrative sketch against a typical day for that equipment type. Setting and country are labels.
 - **Product Calculator** (`etl-calculator`): needs a version 2. Do not invent what version 2 contains until that is written down.
 - **Savings projection** (`savings-projection`): works as an example until a real quote and a real bill exist.
 - **Equipment comparison** (Energy Efficient Alt, HVAC compare): illustrative. A later version would use listed products and the report’s currency rule (published figure stays; the other currency is approximate at about €1.15 to £1).
