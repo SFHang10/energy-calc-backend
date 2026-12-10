@@ -574,7 +574,7 @@ function buildPaybackSavingsAnswer(briefing, tip) {
       portalFooter(tip),
     blocks: [
       ...linkOrModuleBlocks([
-        toLinkItem('European energy portal', PORTAL_LINKS.europeanEnergy, 'Normalise €/kWh first'),
+        toLinkItem('European energy portal', PORTAL_LINKS.europeanEnergy, 'Country benchmark, then a live compare'),
         toLinkItem('Finance Agent', '/greenways/finance-agent', 'Payback & funding'),
         toLinkItem('Equipment savings projection', PORTAL_LINKS.savingsProjection, 'Upgrade payback chart')
       ]),

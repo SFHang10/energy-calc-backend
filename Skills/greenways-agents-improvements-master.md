@@ -139,7 +139,7 @@ Saved so this can be picked up later. Water finder and the sustainable product f
 
 ### Lane 1 — Feeds
 
-- **Zara deals:** weekly product input is the October spotlights. Energy lane also shows Pricewise, ACM, Ofgem, and MoneySavingExpert as saved routes (10 Dec 2026). Rebuild with `npm run build:deals-feed` after the next weekly rows.
+- **Zara deals:** weekly product input is the October spotlights. Energy lane also shows Pricewise, ACM, Ofgem, and MoneySavingExpert as saved routes (10 Dec 2026). The Greenways energy card is a country benchmark. Zara’s payback tablet and the tariff site note say the same, then point to a live comparison site. Hoshizaki deals lines match the finder: door-type, about 1.8 L rinse water per cycle. Rebuild with `npm run build:deals-feed` after the next weekly rows.
 - **Andrieus schemes:** edit `schemes.json`, then regenerate the product-grants export.
 - **Vincent:** finance prices and the energy ticker.
 - **Cheryce:** news editions.
