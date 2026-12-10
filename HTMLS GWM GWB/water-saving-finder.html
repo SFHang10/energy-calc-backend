@@ -149,6 +149,22 @@
     .quick-btn.chosen { outline: 2px solid var(--cyan); color: #c8f4ff; }
     .quick-btn .icon { display: block; font-size: 1.5rem; margin-bottom: 8px; line-height: 1; }
     .quick-btn .quick-label { display: block; }
+    .quick-btn .quick-state {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e7c98a;
+    }
+    .finder-note {
+      font-family: var(--font-clean);
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0 0 16px;
+    }
   /* Product photo on quick-pick (Wix static URL) — slightly larger than emoji icons */
     .quick-btn--photo .icon-img-wrap {
       display: flex; align-items: center; justify-content: center;
@@ -177,7 +193,8 @@
     .search-btn:disabled, .btn-wide:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .form-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
-    @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .form-row, .form-row.two { grid-template-columns: 1fr; } }
+    .form-row.two { grid-template-columns: repeat(2, 1fr); }
     .form-group label { display: block; font-size: 0.75rem; font-family: var(--mono); color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
     .form-group select, .form-group input[type="text"], .form-group input[type="number"] {
       width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12);
@@ -230,7 +247,8 @@
     .pcard-foot { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-family: var(--mono); font-size: 0.75rem; }
     .pcard-foot a { color: var(--cyan); text-decoration: none; }
     .pcard-foot a:hover { text-decoration: underline; }
-    .pcard-img { width: 100%; height: 132px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; background: #0a141f; border: 1px solid rgba(255, 255, 255, 0.06); }
+    .pcard-img { width: 100%; height: 132px; object-fit: contain; border-radius: 10px; margin-bottom: 8px; background: #0d1822; border: 1px solid rgba(255, 255, 255, 0.06); }
+    .pcard-photo-note { font-family: var(--font-clean); font-size: 0.75rem; color: var(--muted); margin: 0 0 10px; }
     .btn-sm { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(0, 245, 130, 0.35); background: rgba(0, 245, 130, 0.1); color: #c6ffe4; cursor: pointer; margin-top: 10px; }
     .btn-sm:hover { background: rgba(0, 245, 130, 0.18); }
 
@@ -271,45 +289,51 @@
         <div class="card">
           <div class="section-label">Quick select</div>
           <div class="quick-grid">
-            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('Water-saving tap aerator', this)">
+            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('aerator', this)">
               <span class="icon-img-wrap"><img class="icon-img" src="https://static.wixstatic.com/media/c123de_7cfbacd1078f483aafd91866c4da4cb2~mv2.png" alt="" width="72" height="50" loading="lazy" decoding="async" /></span>
               <span class="quick-label">Aerators</span>
             </button>
-            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('Low-flow showerhead', this)">
+            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('shower', this)">
               <span class="icon-img-wrap"><img class="icon-img" src="https://static.wixstatic.com/media/c123de_6a65f752653d4fef8aa90e0846feca23~mv2.jpg" alt="" width="72" height="50" loading="lazy" decoding="async" /></span>
               <span class="quick-label">Showerhead</span>
+              <span class="quick-state">List filling</span>
             </button>
-            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('Water-efficient dishwasher', this)">
+            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('dishwasher', this)">
               <span class="icon-img-wrap"><img class="icon-img" src="https://static.wixstatic.com/media/c123de_af4ac2bc07a64960b502421fd2334290~mv2.png" alt="" width="72" height="50" loading="lazy" decoding="async" /></span>
               <span class="quick-label">Dishwasher</span>
             </button>
-            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('Water-efficient washing machine', this)">
+            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('washer', this)">
               <span class="icon-img-wrap"><img class="icon-img" src="https://static.wixstatic.com/media/c123de_383c1fe4e8b44dcdbd2001ee6c2691f5~mv2.png" alt="" width="72" height="50" loading="lazy" decoding="async" /></span>
               <span class="quick-label">Washer</span>
+              <span class="quick-state">List filling</span>
             </button>
-            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('Rainwater harvesting system', this)">
+            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('rain', this)">
               <span class="icon-img-wrap"><img class="icon-img" src="https://static.wixstatic.com/media/c123de_5b693f5747f84f3484e3b0f99300c5b2~mv2.jpg" alt="" width="72" height="50" loading="lazy" decoding="async" /></span>
               <span class="quick-label">Rainwater</span>
+              <span class="quick-state">List filling</span>
             </button>
-            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('Commercial pre-rinse spray valve', this)">
+            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('prerinse', this)">
               <span class="icon-img-wrap"><img class="icon-img" src="https://static.wixstatic.com/media/c123de_20efc36a550045a5a74c4b9fbb4193e7~mv2.png" alt="" width="72" height="50" loading="lazy" decoding="async" /></span>
               <span class="quick-label">Pre-rinse</span>
             </button>
-            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('Smart water meter', this)">
+            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('meter', this)">
               <span class="icon-img-wrap"><img class="icon-img" src="https://static.wixstatic.com/media/c123de_cb6716e17fec4b58a89331103fb1b910~mv2.jpg" alt="" width="72" height="50" loading="lazy" decoding="async" /></span>
               <span class="quick-label">Smart meter</span>
+              <span class="quick-state">List filling</span>
             </button>
-            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('Greywater recycling system', this)">
+            <button type="button" class="quick-btn quick-btn--photo" onclick="pickProduct('grey', this)">
               <span class="icon-img-wrap"><img class="icon-img" src="https://static.wixstatic.com/media/c123de_8b7b040d1c4143e3a77e00a93d74a91c~mv2.png" alt="" width="72" height="50" loading="lazy" decoding="async" /></span>
               <span class="quick-label">Greywater</span>
+              <span class="quick-state">List filling</span>
             </button>
           </div>
+          <p class="finder-note">Each type has two lists. Greenways products are the ones already listed. Products not on Greenways yet stay in the catalogue until they are added, and each card says which details are still to fill.</p>
           <div class="section-label">Describe what you need</div>
           <div class="search-row">
             <input type="text" id="productInput" placeholder="e.g. low-flow pre-rinse, sensor taps for kitchen…" autocomplete="off" />
             <button type="button" class="search-btn" id="searchBtn" onclick="searchProducts()">Find matches</button>
           </div>
-          <div class="form-row">
+          <div class="form-row two">
             <div class="form-group">
               <label for="settingType">Setting</label>
               <select id="settingType">
@@ -332,22 +356,6 @@
                 <option value="Portugal">Portugal</option>
               </select>
             </div>
-            <div class="form-group">
-              <label for="budgetSelect">Budget lens</label>
-              <select id="budgetSelect">
-                <option value="any budget">No limit</option>
-                <option value="under €200">Under €200</option>
-                <option value="under €500">Under €500</option>
-                <option value="under €2,000">Under €2,000</option>
-              </select>
-            </div>
-          </div>
-          <div class="section-label">Focus</div>
-          <div class="pill-group" id="priorities">
-            <div class="pill active" onclick="togglePill(this)">Deals &amp; prices</div>
-            <div class="pill active" onclick="togglePill(this)">Litres saved / yr</div>
-            <div class="pill" onclick="togglePill(this)">Certified / label</div>
-            <div class="pill" onclick="togglePill(this)">Commercial grade</div>
           </div>
         </div>
         <div id="productsResults"></div>
@@ -455,12 +463,11 @@
             </div>
           </div>
           <button type="button" class="btn-wide" id="grantsBtn" onclick="getGrants()">Load scheme cards</button>
-          <button type="button" class="btn-wide" style="margin-top:10px" onclick="getAiGrants()">AI grant search</button>
         </div>
         <div id="grantsResults"></div>
       </div>
 
-      <p class="powered-by" hidden>Marketplace matches use the same backend as the sustainable product finder. Grants list is filtered from <code>schemes.json</code> — verify eligibility on official sites.</p>
+      <p class="powered-by">Greenways products are the listed catalogue, ETL today. Products not on Greenways yet are the sustainable catalogue. A listed product can be ETL or, once added, a catalogue product. Grants are filtered from <code>schemes.json</code>. The calculator is an illustrative sketch.</p>
     </main>
   </div>
 
@@ -480,11 +487,98 @@
       Portugal: 'pt'
     };
 
-    const WATER_BASELINE = {
-      dishwasher: { actualDailyKwh: 14, actualDailyWaterLitres: 320, actualDailyGasKwh: 0 },
-      washing: { actualDailyKwh: 6, actualDailyWaterLitres: 180, actualDailyGasKwh: 0 },
-      default: { actualDailyKwh: 10, actualDailyWaterLitres: 420, actualDailyGasKwh: 0 }
+    const GUIDE_HREF = './Water-Saving-Guide%20(1).html';
+    const READY_LINE = 'Checked products today: dishwashers, pre-rinse sprays, and tap aerators.';
+
+    const WATER_GROUPS = {
+      aerator: {
+        label: 'Tap aerators',
+        query: 'Water-saving tap aerator',
+        ready: true,
+        ids: ['sust_water_tap_aerator'],
+        marketplace: /aerator|flow restrict|tap insert/i
+      },
+      prerinse: {
+        label: 'Pre-rinse sprays',
+        query: 'Commercial pre-rinse spray valve',
+        ready: true,
+        ids: ['sust_water_prerinse_lowflow'],
+        marketplace: /pre[-\s]?rinse|spray valve/i
+      },
+      dishwasher: {
+        label: 'Dishwashers',
+        query: 'Water-efficient dishwasher',
+        ready: true,
+        ids: ['sust_meiko_upster', 'sust_hoshizaki_jwe-620'],
+        marketplace: /dish ?wash|dishwasher|warewash|glasswash/i
+      },
+      shower: { label: 'Showerheads', query: 'Low-flow showerhead', ready: false, marketplace: /showerhead|shower head/i },
+      washer: { label: 'Washing machines', query: 'Water-efficient washing machine', ready: false, marketplace: /washing machine/i },
+      rain: { label: 'Rainwater systems', query: 'Rainwater harvesting system', ready: false, marketplace: /rainwater|rain water/i },
+      meter: { label: 'Smart water meters', query: 'Smart water meter', ready: false, marketplace: /water meter|smart meter/i },
+      grey: { label: 'Greywater systems', query: 'Greywater recycling system', ready: false, marketplace: /greywater|graywater|grey water/i }
     };
+
+    const CHECKED_PRODUCTS = {
+      sust_water_tap_aerator: {
+        name: 'Commercial tap aerator kit',
+        brand: 'Water saving',
+        model: 'Aerator 6 L/min',
+        summary: 'Aerator retrofit for prep and hand-wash taps without replacing the full fitting.',
+        guide: 'About 6 L/min',
+        guideNote: 'Same figure as the shop link. A guide, not a reading from this building.',
+        photo: 'https://static.wixstatic.com/media/c123de_82c7779bdacd41fd8b9e26891e32baa2~mv2.jpg',
+        whereToBuy: {
+          label: 'Premier PHS — Bristan 6 L/min aerator',
+          url: 'https://www.premier-phs.co.uk/product/12421/6-litre-per-minute-flow-limiting-m24-aerator/',
+          note: 'A shop for this type. Listed at 6 L/min. Greenways does not sell this yet.'
+        }
+      },
+      sust_water_prerinse_lowflow: {
+        name: 'Low-flow pre-rinse spray unit',
+        brand: 'Water saving',
+        model: 'Pre-rinse 5.7 L/min',
+        summary: 'Low-flow pre-rinse spray for pot wash areas, before the warewasher.',
+        guide: 'About 5.7 L/min',
+        guideNote: 'Catalogue estimate for this type. The shop link is a different unit, listed at about 4.2 L/min.',
+        photo: 'https://static.wixstatic.com/media/c123de_20efc36a550045a5a74c4b9fbb4193e7~mv2.png',
+        whereToBuy: {
+          label: 'Fabco — mini pre-rinse, low flow',
+          url: 'https://fabco.ie/product/mini-pre-rinse-unit-single-hole-with-6-inch-spout-and-low-flow-umpk-2dln06/',
+          note: 'A shop for this type. That unit is listed at about 4.2 L/min. Greenways does not sell this yet.'
+        }
+      },
+      sust_meiko_upster: {
+        name: 'MEIKO UPster U 500',
+        brand: 'MEIKO',
+        model: 'UPster U 500',
+        summary: 'Compact warewasher. MEIKO’s current UPster U page quotes 2.6 L of fresh water per wash cycle.',
+        guide: 'About 2.6 L per cycle',
+        guideNote: 'Published on the MEIKO page for the current UPster U 500. A guide, not this kitchen’s water use.',
+        photo: 'https://static.wixstatic.com/media/c123de_5d1e7c189d9d4a41bf3bb507fd11eebb~mv2.jpeg',
+        whereToBuy: {
+          label: 'MEIKO — UPster U',
+          url: 'https://www.meiko.com/en-gb/products/commercial-dishwashing/upster/upster/upster-u',
+          note: 'Manufacturer page. Greenways does not sell this yet.'
+        }
+      },
+      'sust_hoshizaki_jwe-620': {
+        name: 'Hoshizaki JWE-620',
+        brand: 'Hoshizaki',
+        model: 'JWE-620',
+        summary: 'Hoshizaki lists the JWE-620 series as a door-type dishwasher. The manufacturer page quotes about 1.8 L of rinse water per cycle.',
+        guide: 'About 1.8 L rinse water per cycle',
+        guideNote: 'Published on the Hoshizaki page for the JWE-620C-OP. A guide, not this kitchen’s water use.',
+        photo: 'https://static.wixstatic.com/media/c123de_af4ac2bc07a64960b502421fd2334290~mv2.png',
+        whereToBuy: {
+          label: 'Hoshizaki — JWE-620C-OP',
+          url: 'https://www.hoshizaki.co.jp/p/washing-m/jwe-620-op/',
+          note: 'Manufacturer page. Greenways does not sell this yet.'
+        }
+      }
+    };
+
+    let catalogById = null;
 
     const EMBED = (() => {
       try {
@@ -545,25 +639,167 @@
       window.scrollTo(0, 0);
     }
 
-    function pickProduct(name, el) {
-      document.getElementById('productInput').value = name;
+    function pickProduct(group, el) {
+      const spec = WATER_GROUPS[group];
+      document.getElementById('productInput').value = spec ? spec.query : '';
       document.querySelectorAll('#tab-products .quick-btn').forEach((b) => b.classList.remove('chosen'));
-      el.classList.add('chosen');
+      if (el) el.classList.add('chosen');
+      showWaterGroup(group);
     }
 
-    function togglePill(el) {
-      el.classList.toggle('active');
-    }
-
-    function getActivePills() {
-      return Array.from(document.querySelectorAll('#priorities .pill.active')).map((p) => p.textContent).join(', ');
-    }
-
-    function inferWaterType(text) {
+    function groupFromText(text) {
       const t = String(text || '').toLowerCase();
-      if (t.includes('dish')) return 'dishwasher';
-      if (t.includes('wash') && t.includes('machine')) return 'washing';
-      return 'default';
+      if (/aerator|faucet|tap/.test(t)) return 'aerator';
+      if (/pre[-\s]?rinse|spray valve/.test(t)) return 'prerinse';
+      if (/shower/.test(t)) return 'shower';
+      if (/grey/.test(t)) return 'grey';
+      if (/rain/.test(t)) return 'rain';
+      if (/meter/.test(t)) return 'meter';
+      if (/wash/.test(t) && /machine/.test(t)) return 'washer';
+      if (/dish|warewash|glasswash/.test(t)) return 'dishwasher';
+      return '';
+    }
+
+    async function loadCatalog() {
+      if (catalogById) return catalogById;
+      catalogById = {};
+      try {
+        const res = await fetch(resolveApiUrl('/data/sustainable-products-catalog.json'), { cache: 'no-store' });
+        if (!res.ok) return catalogById;
+        const data = await res.json();
+        (data.products || []).forEach((p) => {
+          if (p && p.id) catalogById[p.id] = p;
+        });
+      } catch (_) {}
+      return catalogById;
+    }
+
+    function productView(id) {
+      const base = CHECKED_PRODUCTS[id] || {};
+      const row = (catalogById && catalogById[id]) || {};
+      const ownPhoto = row.imageUrl && /^https?:/i.test(String(row.imageUrl)) ? row.imageUrl : '';
+      const specs = row.specs || {};
+      const gaps = [];
+      if (!ownPhoto) gaps.push('a photo of this model');
+      const stats = row.enrichment && row.enrichment.statsStatus;
+      if (stats && stats !== 'verified') gaps.push('a checked water figure');
+      if (!specs.waterLitresPerCycle && !specs.flowRateLitresPerMin && !base.guide) gaps.push('a flow or litres-per-cycle figure');
+      if (!Array.isArray(row.grants) || !row.grants.length) gaps.push('a scheme match');
+      return {
+        id: id,
+        name: row.name || base.name || id,
+        brand: row.brand || base.brand || '',
+        model: row.model || base.model || '',
+        type: row.type || 'water saving',
+        summary: row.summary || base.summary || '',
+        guide: base.guide || (specs.waterLitresPerCycle ? 'About ' + specs.waterLitresPerCycle + ' L per cycle' : ''),
+        guideNote: base.guideNote || 'Catalogue guide figure. Not a reading from this building.',
+        photo: ownPhoto || base.photo || '',
+        ownPhoto: !!ownPhoto,
+        gaps: gaps,
+        whereToBuy: (row.whereToBuy && row.whereToBuy.url) ? row.whereToBuy : (base.whereToBuy || null)
+      };
+    }
+
+    function groupBlob(p) {
+      return [p.name, p.type, p.category, p.subcategory, p.model].join(' ');
+    }
+
+    function catalogForGroup(group) {
+      const spec = WATER_GROUPS[group];
+      if (!spec) return [];
+      const ids = new Set(spec.ids || []);
+      Object.values(catalogById || {}).forEach((p) => {
+        if (!p || !p.id) return;
+        if (p.category === 'Discovery') return;
+        if (p.enrichment && p.enrichment.statsStatus === 'pending') return;
+        if (p.marketplaceStatus === 'listed' || p.promotedToProductId) return;
+        if (spec.marketplace && spec.marketplace.test(groupBlob(p))) ids.add(p.id);
+      });
+      return Array.from(ids).map(productView);
+    }
+
+    function cardChecked(p) {
+      const photo = p.photo
+        ? '<img class="pcard-img" src="' + esc(p.photo) + '" alt="" loading="lazy" /><p class="pcard-photo-note">' +
+          (p.ownPhoto ? 'Product photo.' : 'Photo of this type of equipment. A photo of this model is still to add.') +
+          '</p>'
+        : '';
+      const gaps = p.gaps && p.gaps.length
+        ? '<div class="pcard-line" style="margin-top:8px">Still to fill for a deep dive: ' + esc(p.gaps.join(', ')) + '.</div>'
+        : '<div class="pcard-line" style="margin-top:8px">Record is ready to review for listing.</div>';
+      return (
+        '<article class="pcard ext">' +
+        photo +
+        '<div class="pcard-type"><span class="dot"></span>Not on Greenways yet</div>' +
+        '<span class="pcard-badge">Catalogue</span>' +
+        '<div class="pcard-title">' + esc(p.name) + '</div>' +
+        '<div class="pcard-line">' + esc(p.brand) + (p.model ? ' · ' + esc(p.model) : '') + '<br/>' + esc(p.summary) + '</div>' +
+        '<div class="pcard-line" style="margin-top:8px"><strong style="color:#e8f4fc">' + esc(p.guide) + '</strong><br/>' + esc(p.guideNote) + '</div>' +
+        (p.whereToBuy ? '<div class="pcard-line" style="margin-top:8px">' + esc(p.whereToBuy.label) + '. ' + esc(p.whereToBuy.note || '') + '</div>' : '') +
+        gaps +
+        '<button type="button" class="btn-sm" data-s="%7B%7D" data-n="' + encodeURIComponent(p.name || '') + '" data-b="' + encodeURIComponent(p.brand || '') + '" data-m="' + encodeURIComponent(p.model || '') + '" data-t="' + encodeURIComponent(p.type || '') + '">Suggest for Greenways</button>' +
+        '<div class="pcard-foot">' +
+        (p.whereToBuy && p.whereToBuy.url ? '<a href="' + esc(p.whereToBuy.url) + '" target="_blank" rel="noopener noreferrer">Where to get it →</a>' : '') +
+        ' <a href="' + GUIDE_HREF + '">Water saving guide →</a></div>' +
+        '</article>'
+      );
+    }
+
+    function listedImage(url) {
+      const s = String(url || '');
+      if (!/^https?:/i.test(s)) return '';
+      if (/Motor\.jpg|HVAC|placeholder/i.test(s)) return '';
+      return s;
+    }
+
+    function cardListed(it) {
+      const img = listedImage(it.imageUrl);
+      const photo = img
+        ? '<img class="pcard-img" src="' + esc(img) + '" alt="" loading="lazy" onerror="this.remove()" />'
+        : '';
+      return (
+        '<article class="pcard market">' +
+        photo +
+        '<div class="pcard-type"><span class="dot"></span>Greenways product</div>' +
+        '<div class="pcard-title">' + esc(it.name) + '</div>' +
+        '<div class="pcard-line">' + esc(it.brand || '') + (it.model ? ' · ' + esc(it.model) : '') + '<br/>Listed on Greenways. Today this lane is the ETL catalogue. A catalogue product joins it once it is listed.</div>' +
+        '<div class="pcard-foot">' +
+        '<a href="' + esc(marketplaceHref(it.id)) + '" target="' + marketplaceOpenTarget() + '" rel="noopener noreferrer">Open product page →</a>' +
+        shortlistBtnHtml(it) +
+        '</div></article>'
+      );
+    }
+
+    function marketplaceBlob(it) {
+      return [it.name, it.brand, it.model, it.category].join(' ');
+    }
+
+    async function loadMarketplace(group) {
+      const spec = WATER_GROUPS[group];
+      if (!spec || !spec.marketplace) return [];
+      const params = new URLSearchParams({
+        name: spec.query,
+        brand: '',
+        model: '',
+        type: group === 'dishwasher' ? 'dishwasher' : 'water saving',
+        actualDailyKwh: '0',
+        actualDailyWaterLitres: '0',
+        actualDailyGasKwh: '0',
+        electricityRateEurPerKwh: '0.30',
+        gasRateEurPerKwh: '0.11',
+        waterRateEurPerLitre: '0.0025',
+        persistCatalog: '0',
+        finderSource: 'water_saving_finder'
+      });
+      const res = await fetch(resolveApiUrl('/api/equipment-intelligence/alternatives?' + params.toString()));
+      if (!res.ok) return [];
+      const payload = await res.json();
+      if (!payload.success) return [];
+      return (payload.marketplaceMatches || [])
+        .filter((it) => spec.marketplace.test(marketplaceBlob(it)))
+        .filter((it) => !/fridge|freezer|heat pump|oven|wok|lighting/i.test(marketplaceBlob(it)))
+        .slice(0, 4);
     }
 
     function marketplaceHref(id) {
@@ -695,126 +931,61 @@
       }
     }
 
+    function fillingHtml(spec) {
+      return (
+        '<div class="card"><div class="col-head" style="margin-top:0"><h2>' + esc(spec.label) + '</h2>' +
+        '<p>This list is still being filled. ' + esc(READY_LINE) + '</p></div></div>'
+      );
+    }
+
+    async function showWaterGroup(group) {
+      const spec = WATER_GROUPS[group];
+      const area = document.getElementById('productsResults');
+      const setting = document.getElementById('settingType').value;
+      const country = document.getElementById('countrySelect').value;
+      if (!spec) {
+        area.innerHTML = '<div class="card"><div class="col-head" style="margin-top:0"><h2>Choose a water product</h2><p>' + esc(READY_LINE) + '</p></div></div>';
+        return;
+      }
+
+      area.innerHTML = '<div class="loading"><div class="spinner"></div> Loading ' + esc(spec.label.toLowerCase()) + '…</div>';
+      let listed = [];
+      await loadCatalog();
+      try { listed = await loadMarketplace(group); } catch (_) { listed = []; }
+      const products = catalogForGroup(group);
+      if (!listed.length && !products.length) {
+        area.innerHTML = fillingHtml(spec);
+        return;
+      }
+      let html = '<div class="meta-strip">';
+      html += '<div class="metric"><div class="m-label">Type</div><div class="m-value">' + esc(spec.label) + '</div><div class="m-sub">' + esc(setting) + '</div></div>';
+      html += '<div class="metric"><div class="m-label">Greenways</div><div class="m-value">' + esc(String(listed.length)) + '</div><div class="m-sub">' + esc(country) + ' · listed products of this type</div></div>';
+      html += '<div class="metric"><div class="m-label">Not listed yet</div><div class="m-value">' + esc(String(products.length)) + '</div><div class="m-sub">Catalogue finds, with gaps still to fill</div></div>';
+      html += '</div>';
+      html += '<div class="col-head"><h2>Greenways products</h2><p>Already listed. Today this is the ETL catalogue. A product from the other list appears here after it is added.</p></div>';
+      html += '<div class="cards-grid">';
+      if (listed.length) listed.forEach((it) => { html += cardListed(it); });
+      else html += '<div class="card" style="margin:0"><p class="finder-note" style="margin:0">No listed product of this type yet.</p></div>';
+      html += '</div>';
+      html += '<div class="col-head"><h2>Products not on Greenways yet</h2><p>Kept so they can be suggested, and so the missing details can be filled before a deep dive or a listing.</p></div>';
+      html += '<div class="cards-grid">';
+      if (products.length) products.forEach((p) => { html += cardChecked(p); });
+      else html += '<div class="card" style="margin:0"><p class="finder-note" style="margin:0">No catalogue product of this type yet. ' + esc(READY_LINE) + '</p></div>';
+      html += '</div>';
+      area.innerHTML = html;
+    }
+
     async function searchProducts() {
       const product = document.getElementById('productInput').value.trim();
+      const btn = document.getElementById('searchBtn');
       if (!product) {
         document.getElementById('productInput').focus();
         return;
       }
-      const setting = document.getElementById('settingType').value;
-      const country = document.getElementById('countrySelect').value;
-      const budget = document.getElementById('budgetSelect').value;
-      const focus = getActivePills();
-      const btn = document.getElementById('searchBtn');
-      const area = document.getElementById('productsResults');
-
+      const group = groupFromText(product);
       btn.disabled = true;
       btn.textContent = 'Matching…';
-      area.innerHTML = '<div class="loading"><div class="spinner"></div> Loading catalogue, feed, and alternatives…</div>';
-
-      const wtype = inferWaterType(product);
-      const baseline = WATER_BASELINE[wtype] || WATER_BASELINE.default;
-      const eqType = wtype === 'dishwasher' ? 'dishwasher' : wtype === 'washing' ? 'other' : 'other';
-
-      const params = new URLSearchParams({
-        name: product,
-        brand: '',
-        model: '',
-        type: eqType,
-        actualDailyKwh: String(baseline.actualDailyKwh),
-        actualDailyWaterLitres: String(baseline.actualDailyWaterLitres),
-        actualDailyGasKwh: String(baseline.actualDailyGasKwh),
-        electricityRateEurPerKwh: '0.30',
-        gasRateEurPerKwh: '0.11',
-        waterRateEurPerLitre: '0.0025',
-        persistCatalog: '1',
-        finderSource: 'water_saving_finder',
-        country: country
-      });
-
-      try {
-        const [altRes, feedRes] = await Promise.all([
-          fetch(resolveApiUrl('/api/equipment-intelligence/alternatives?' + params.toString())),
-          fetch(resolveApiUrl('/data/deals-feed.json'), { cache: 'no-store' })
-        ]);
-        const altPayload = await altRes.json();
-        if (!altRes.ok || !altPayload.success) throw new Error(altPayload.message || 'Alternatives failed');
-
-        const feed = feedRes.ok ? await feedRes.json() : { deals: [] };
-        const reg = COUNTRY_REGION[country] || 'nl';
-        const waterDeals = (feed.deals || []).filter((d) => {
-          if (d.category !== 'water') return false;
-          const dr = String(d.region || 'EU').toUpperCase();
-          if (dr === 'EU') return true;
-          return String(d.region).toLowerCase() === reg;
-        });
-
-        const mp = Array.isArray(altPayload.marketplaceMatches) ? altPayload.marketplaceMatches : [];
-        const ext = Array.isArray(altPayload.externalAlternatives) ? altPayload.externalAlternatives : [];
-        const grantNs = await Promise.all(mp.slice(0, 6).map((x) => fetchGrantCount(x.id)));
-
-        let html = '<div class="meta-strip">';
-        html += '<div class="metric"><div class="m-label">Query</div><div class="m-value">' + esc(product) + '</div><div class="m-sub">' + esc(setting) + '</div></div>';
-        html += '<div class="metric"><div class="m-label">Market</div><div class="m-value">' + esc(country) + '</div><div class="m-sub">' + esc(budget) + '</div></div>';
-        html += '<div class="metric"><div class="m-label">Focus</div><div class="m-value">' + esc(focus || '—') + '</div><div class="m-sub">Baseline ~' + esc(String(baseline.actualDailyWaterLitres)) + ' L/day water model</div></div>';
-        html += '</div>';
-
-        html += '<div class="col-head"><h2>Greenways marketplace</h2><p>Same <code>/api/equipment-intelligence/alternatives</code> matching as the sustainable product finder.</p></div>';
-        html += '<div class="cards-grid">';
-        if (mp.length) mp.forEach((it, i) => { html += cardMarketplace(it, grantNs[i]); });
-        else html += '<div class="error-box" style="margin:0">No marketplace SKUs matched — try “dishwasher” or a brand you carry.</div>';
-        html += '</div>';
-
-        html += '<div class="col-head"><h2>Curated water routes</h2><p>From the deals feed.</p></div><div class="cards-grid">';
-        if (waterDeals.length) waterDeals.forEach((d) => { html += cardFeed(d); });
-        else html += '<div class="error-box" style="margin:0;background:rgba(34,212,255,0.08);border-color:rgba(34,212,255,0.25);color:#b8e8ff">No water cards for this country filter — check EU entries or run <code>npm run build:deals-feed</code>.</div>';
-        html += '</div>';
-
-        html += '<div class="col-head"><h2>Efficient archetypes</h2><p>External models for benchmarking (suggest for listing if useful).</p></div><div class="cards-grid">';
-        if (ext.length) ext.forEach((it) => { html += cardExternal(it); });
-        else html += '<div class="error-box" style="margin:0">No external archetypes for this query.</div>';
-        html += '</div>';
-
-        if (Array.isArray(altPayload.assumptions) && altPayload.assumptions.length) {
-          html += '<div class="card" style="margin-top:18px;font-size:0.9375rem;color:var(--muted)"><strong style="color:var(--text)">Model assumptions</strong><ul style="margin:10px 0 0 1.25rem">';
-          altPayload.assumptions.forEach((a) => { html += '<li>' + esc(a) + '</li>'; });
-          html += '</ul></div>';
-        }
-
-        html += '<div id="waterAiSummaryMount"><div class="loading"><div class="spinner"></div> Generating AI pack summary…</div></div>';
-
-        area.innerHTML = html;
-
-        if (window.GreenwaysModuleLlm) {
-          GreenwaysModuleLlm.summarizeWaterFinderPack({
-            product,
-            setting,
-            country,
-            budget,
-            focus,
-            marketplaceMatches: mp,
-            externalAlternatives: ext,
-            waterDeals,
-            schemes: []
-          })
-            .then((summary) => {
-              const mount = document.getElementById('waterAiSummaryMount');
-              if (!mount) return;
-              mount.innerHTML =
-                '<div class="col-head"><h2>AI pack summary</h2><p>Grounded on marketplace, archetypes, and deal cards — same LLM stack as Zyanne.</p></div>' +
-                '<div class="card" style="margin-top:0;white-space:pre-wrap;line-height:1.55">' + esc(summary) + '</div>';
-            })
-            .catch((err) => {
-              const mount = document.getElementById('waterAiSummaryMount');
-              if (mount) mount.innerHTML = '<div class="note">AI summary unavailable: ' + esc(err.message || 'error') + '</div>';
-            });
-        } else {
-          const mount = document.getElementById('waterAiSummaryMount');
-          if (mount) mount.innerHTML = '';
-        }
-      } catch (e) {
-        area.innerHTML = '<div class="error-box">' + esc(e.message || 'Error') + '. Use the backend origin so APIs resolve.</div>';
-      }
+      await showWaterGroup(group);
       btn.disabled = false;
       btn.textContent = 'Find matches';
     }
@@ -826,9 +997,7 @@
       const btn = document.getElementById('tipsBtn');
       const area = document.getElementById('tipsResults');
       btn.disabled = true;
-      area.innerHTML = '<div class="loading"><div class="spinner"></div> Building tip cards…</div>';
-      setTimeout(() => {
-        const tips = [
+      const tips = [
           { t: 'Quick win', d: 'Fit tap aerators on handwash and prep sinks — typically 40–50% flow reduction with no behaviour change.', a: 'cyan' },
           { t: 'Ops', d: 'Pre-rinse discipline: scrape plates before spray; keep trigger valves maintained — largest kitchen water line item after dishwash.', a: 'cyan' },
           { t: 'Equipment', d: 'When replacing warewash, pick heat-recovery / rinse optimisation cycles matched to ' + setting + ' peak loads.', a: 'green' },
@@ -854,7 +1023,6 @@
         html += '</div>';
         area.innerHTML = html;
         btn.disabled = false;
-      }, 200);
     }
 
     function waterTariffEurM3(country) {
@@ -912,8 +1080,9 @@
     }
 
     function schemeWaterRelevant(s) {
-      const blob = (s.title + ' ' + (s.description || '') + ' ' + (Array.isArray(s.keywords) ? s.keywords.join(' ') : '')).toLowerCase();
-      return /water|efficien|rain|irrigation|leak|harvest|conservation|sanitation|drain|waste\s*water/i.test(blob);
+      const blob = (s.title + ' ' + (s.description || '') + ' ' + (Array.isArray(s.keywords) ? s.keywords.join(' ') : '')).toLowerCase()
+        .replace(/water energy waste/g, '');
+      return /water|rainwater|irrigat|greywater|harvest|leak|sanitation|waste\s*water|drainage/i.test(blob);
     }
 
     function schemeRegionOk(s, country) {
@@ -942,7 +1111,7 @@
 
         let html = '<div class="meta-strip">';
         html += '<div class="metric"><div class="m-label">Country</div><div class="m-value">' + esc(country) + '</div><div class="m-sub">' + esc(postcode || 'no postcode filter') + '</div></div>';
-        html += '<div class="metric"><div class="m-label">Applicant</div><div class="m-value">' + esc(applicant) + '</div><div class="m-sub">Keyword filter only</div></div>';
+        html += '<div class="metric"><div class="m-label">Applicant</div><div class="m-value">' + esc(applicant) + '</div><div class="m-sub">Label on this search. The list is region and water words from schemes.json.</div></div>';
         html += '<div class="metric"><div class="m-label">Matches</div><div class="m-value">' + esc(String(list.length)) + '</div><div class="m-sub">Max 24 shown</div></div>';
         html += '</div><div class="cards-grid">';
         if (!list.length) {
@@ -978,19 +1147,21 @@
       btn.textContent = 'Load scheme cards';
     }
 
-    async function askWaterModule(prompt, tab, meta, area) {
+    async function askWaterModule(prompt, tab, meta, area, keepHtml) {
+      const prior = keepHtml || '';
       if (!window.GreenwaysModuleLlm) {
-        area.innerHTML = '<div class="error-box">Module LLM client failed to load.</div>';
+        area.innerHTML = prior + '<div class="error-box">Module LLM client failed to load.</div>';
         return;
       }
-      area.innerHTML = '<div class="loading"><div class="spinner"></div> Asking Zyanne…</div>';
+      area.innerHTML = prior + '<div class="loading"><div class="spinner"></div> Asking Zyanne…</div>';
       try {
         const answer = await GreenwaysModuleLlm.askWaterFinder(prompt, Object.assign({ tab: tab }, meta || {}));
         area.innerHTML =
-          '<div class="col-head"><h2>AI answer</h2><p>Server LLM · verify on official links.</p></div>' +
+          prior +
+          '<div class="col-head"><h2>AI answer</h2><p>Extra note. The cards above stay the page figures. Verify on official links.</p></div>' +
           '<div class="card" style="white-space:pre-wrap;line-height:1.55">' + esc(answer) + '</div>';
       } catch (e) {
-        area.innerHTML = '<div class="error-box">' + esc(e.message || 'AI ask failed') + '</div>';
+        area.innerHTML = prior + '<div class="error-box">' + esc(e.message || 'AI ask failed') + '</div>';
       }
     }
 
@@ -999,9 +1170,11 @@
       const size = document.getElementById('tipsSize').value;
       const country = document.getElementById('tipsCountry').value;
       const area = document.getElementById('tipsResults');
+      getTips();
+      const sketch = area.innerHTML;
       const prompt =
-        'Provide a practical water saving guide for a ' + setting + ' with ' + size + ' scale in ' + country + ' in 2026. Include quick wins, product upgrades, benchmarks, and top single tip.';
-      askWaterModule(prompt, 'tips', { country, setting, size }, area);
+        'Add a short practical note for a ' + setting + ' at ' + size + ' scale in ' + country + '. Keep it as advice beside the six tip cards. Do not invent a grant award or a measured saving for a named building.';
+      askWaterModule(prompt, 'tips', { country, setting, size }, area, sketch);
     }
 
     function getAiCalculation() {
@@ -1009,20 +1182,11 @@
       const people = document.getElementById('calcPeople').value;
       const country = document.getElementById('calcCountry').value;
       const area = document.getElementById('calcResults');
+      getCalculation();
+      const sketch = area.innerHTML;
       const prompt =
-        'Calculate detailed water usage and savings for a ' + setting + ' with ' + people + ' people/covers per day in ' + country + ' in 2026. Include current usage, cost, savings with measures, and priority actions.';
-      askWaterModule(prompt, 'calculator', { country, setting, people }, area);
-    }
-
-    function getAiGrants() {
-      const country = document.getElementById('grantsCountry').value;
-      const applicant = document.getElementById('grantsType').value;
-      const postcode = document.getElementById('grantsPostcode').value.trim();
-      const area = document.getElementById('grantsResults');
-      const prompt =
-        'Search for water saving grants, subsidies, and utility schemes for a ' + applicant + ' in ' + country +
-        (postcode ? ' near ' + postcode : '') + ' in 2026. List national, regional, utility, and EU options with how to apply.';
-      askWaterModule(prompt, 'grants', { country, applicant, postcode }, area);
+        'The page already shows an illustrative water model for a ' + setting + ' with ' + people + ' people or covers a day in ' + country + '. Add next steps only. Do not replace those figures with a new audit or a new cost.';
+      askWaterModule(prompt, 'calculator', { country, setting, people }, area, sketch);
     }
 
     document.getElementById('productInput').addEventListener('keydown', (e) => {

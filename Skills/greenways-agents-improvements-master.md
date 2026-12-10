@@ -60,8 +60,12 @@
 - [x] **Grants/schemes refresh (Aug 2026):** france-renov + maprimenov link/copy; integrator + products-grants-bundle + enrich sust catalog — 2026-08-26
 - [x] **Deals refresh:** Feed smoke passed (9 rows, 3/lane, generated 2026-09-02); `deals-weekly-input.json` still empty — add weekly rows when you have new deals, then `npm run build:deals-feed` — 2026-09-04
 - [x] **Data refresh (validate):** Fixed Andrieus portals module tablets (`schemes-portal-restaurant` in primary block); deals + grants smoke path green after fix — 2026-09-04 · still run full `npm run validate:agent-data` after push if needed
+- [ ] **Restaurant equipment setup library (idea, 1 Dec 2026):** a database of general kitchen patterns so a photo sent to Edwardo or Orchestra can be compared with past setups. Not the same as one site’s `wok-to-walk-equipment-list.json`. First note: Oxford three-hole waterless wok in `data/restaurant-assets/wok-burner-knowledge.md`. Do not enable in chat until a few patterns are checked.
+- [ ] **Monitoring install plan (agreed 2 Dec 2026):** first customer offer. Photo layout + two or three schemes from `schemes.json` + a ready-to-enquire pack. Agents may draft the email; they email a scheme body only if the owner asks; they do not file applications until NL/UK forms are written down. Detail: `Skills/meter-reading-from-photos-playbook.md` § Agreed offer.
+- [ ] **Meter readings from photos (staff trial, 1 Dec 2026):** `Skills/meter-reading-from-photos-playbook.md` via the Skill Orchestrator. Photo → short gas/water/electricity brief (existing meter, smart plug, clamp, or fitter). Wok case open: blue line is water; waiting on gas-connection photos before the per-wok brief. Edwardo only after one brief is accepted.
 - [ ] **Talking phase (bring them to life):** PRD `tasks/prd-agents-talking-phase.json` — AV-001…AV-007. **Demo cast TTS config shipped (2026-11-02):** Andrieus + Vincent + Zara + Artemis `useServerTts` + SkillBoss runbook `Skills/agent-voice-demo-setup.md` · `npm run smoke:agent-voice` — pending Render `SKILLBOSS_API_KEY`.
 - [ ] **Professional project packs (consumer deliverable):** When user opens **Project** / plan — concise but thorough professional document (not a novel). Prefer **internal Greenways template** fed by agent-structured JSON (upgrade plan / renovation / finance case) → print-ready HTML/PDF + email (W9). Do **not** depend on Notion/Asana/Monday for the customer-facing pack; optional later export *into* those tools for ops teams. Build on `upgrade_plan` + Upgrade Plan Studio + renovation planner — deepen sections (scope, steps, grants, payback, risks, next actions) and one shared “project pack” shell.
+- [ ] **Feeds, unfinished modules, marketplace pictures (note, 9 Dec 2026):** saved to return to. Not started. Detail under **Note to return to** below.
 
 ### Customer Hub (member home) — new track
 
@@ -126,6 +130,55 @@
 - [ ] **Edwardo systems desk (deferred):** not Vincent tablet — target a systems/configuration dashboard (verify, monitoring, sensors) once member context + wire/desk snapshots and related platform pieces are in place — 2026-09-02
 - [ ] **Agent desks (rollout — remaining):** guided paths on wire hubs; member context on wire/desk snapshots
 - [x] **Wire/desk enhancements:** Cheryce wire **Map catalogue** marquee (case studies / directory / total + sample names) + clickable Map KPI → desk map; counts only — interactive map stays on desk — 2026-09-05
+
+---
+
+## Note to return to (9 Dec 2026) — feeds, modules, marketplace pictures
+
+Saved so this can be picked up later. Not started. One chapter on this list, three lanes. One item at a time. Do not open every HTML file first. Wires and desks are frames; do not re-list them as incomplete unless a specific gap is known.
+
+### Lane 1 — Feeds
+
+- **Zara deals:** weekly input still empty. Add rows, then `npm run build:deals-feed`.
+- **Andrieus schemes:** edit `schemes.json`, then regenerate the product-grants export.
+- **Vincent:** finance prices and the energy ticker.
+- **Cheryce:** news editions.
+- **Zyanne:** sustainable-products catalogue.
+
+### Lane 2 — Modules to finish (building-walk order)
+
+Each row needs one line for what finished means before the build starts.
+
+- **Site energy reading** (`site-energy-reading`): UK live. EU stays a zone benchmark until an ENTSO-E key is set.
+- **Water saving finder** (`water-saving-finder`): 10 Dec 2026. Two lanes on each type — **Greenways products** (listed; ETL today, catalogue products join after they are listed) and **Products not on Greenways yet** (sustainable catalogue). Not-yet cards name the deep-dive gaps still to fill, link to a real place to get the product (manufacturer or shop, not a Greenways sale), and can be suggested for listing. Loose searches do not write unfinished rows. Showerheads, washers, rainwater, meters, and greywater are still empty. Grants stay on `schemes.json`. Calculator stays the labelled sketch.
+- **Sustainable product finder** (`sustainable-product-finder`): same catalogue gap.
+- **Product Calculator** (`etl-calculator`): needs a version 2. Do not invent what version 2 contains until that is written down.
+- **Savings projection** (`savings-projection`): works as an example until a real quote and a real bill exist.
+- **Equipment comparison** (Energy Efficient Alt, HVAC compare): illustrative. A later version would use listed products and the report’s currency rule (published figure stays; the other currency is approximate at about €1.15 to £1).
+- **Water line sketch** and **restaurant energy sketch:** thin.
+- **Equipment data guide** and **dashboard gauges:** examples, not a meter reading from a building.
+
+### Lane 3 — Marketplace pictures
+
+The product API can stay as it is. Routes read the repo-root `FULL-DATABASE-5554.json` (`routes/products.js`, `routes/product-widget.js`). Count taken 9 Dec 2026.
+
+The catalogue is largely the ETL extract: **5,863** products, **5,776** with an `etl_` id. Every row has an `imageUrl` (none null), so the API is sending a picture address. The gap is that many rows share a stand-in file rather than a photo of that product.
+
+| Picture | Rows |
+|---|---|
+| ETL-hosted photo (`img.etl` / `etl.energysecurity`) | 2,541 |
+| `Motor.jpg` | 2,800 |
+| `HVAC Main.jpeg` | 198 |
+| `HVAC1.jpeg` | 178 |
+| `HeatPumps.jpg` | 31 |
+| `microwavemainhp.jpg` | 31 |
+| Other repeated category shots (inverters, appliances, food services, smart home, ovens) | the rest |
+| Unique local filenames for every non-ETL picture | 28 |
+| Non-empty `images` array | 8 |
+
+A picture pass, not an API rewrite. Leave the 2,541 ETL photos. For the repeated stand-ins, use an ETL photo when that product has one, otherwise a category photo that matches the equipment. Start with the rows the agents already show: refrigeration, warewashers, HVAC, and lighting. The long tail of `Motor.jpg` follows.
+
+Finished means: every marketplace card shows either a real product photo or a clearly labelled category stand-in, and the product page does not present a placeholder as that model. Calculator version 2 can use the same product rows once this picture rule is settled.
 
 ---
 
