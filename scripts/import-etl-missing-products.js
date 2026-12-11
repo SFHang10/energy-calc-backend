@@ -23,6 +23,7 @@ const ROOT = path.join(__dirname, '..');
 const FULL_DB_PATH = path.join(ROOT, 'FULL-DATABASE-5554.json');
 const SQLITE_PATH = path.join(ROOT, 'database', 'energy_calculator_central.db');
 const REPORT_PATH = path.join(ROOT, 'data', 'etl-missing-import-report.json');
+const PHOTO_OVERRIDES_PATH = path.join(ROOT, 'data', 'etl-import-photo-overrides.json');
 
 const ETL_API_KEY = process.env.ETL_API_KEY || 'de6a4b7c-771e-4f22-9721-11f39763d794';
 const ETL_BASE_URL = 'https://api.etl.energysecurity.gov.uk/api/v1';
@@ -73,6 +74,49 @@ function extractApiImageUrl(apiProduct) {
   return img.url || img.src || null;
 }
 
+function loadPhotoOverrides() {
+  if (!fs.existsSync(PHOTO_OVERRIDES_PATH)) return [];
+  const data = JSON.parse(fs.readFileSync(PHOTO_OVERRIDES_PATH, 'utf8'));
+  return Array.isArray(data.sets) ? data.sets : [];
+}
+
+const PHOTO_SETS = loadPhotoOverrides();
+
+function resolveProductImages(apiProduct, brand) {
+  const apiUrl = extractApiImageUrl(apiProduct);
+  if (apiUrl) {
+    const imageSource = /img\.etl\.energysecurity\.gov\.uk/i.test(apiUrl) ? 'etl-api' : 'placeholder-auto';
+    return {
+      imageUrl: apiUrl,
+      images: JSON.stringify([apiUrl]),
+      imageSource,
+      photoSetId: null,
+    };
+  }
+
+  const brandName = String(brand || '').toLowerCase();
+  const set = PHOTO_SETS.find((entry) => {
+    const needle = String(entry.matchManufacturer || '').toLowerCase();
+    return needle && brandName.includes(needle) && Array.isArray(entry.urls) && entry.urls.length;
+  });
+  if (set) {
+    return {
+      imageUrl: set.urls[0],
+      images: JSON.stringify(set.urls),
+      imageSource: 'wix-manual',
+      photoSetId: set.id,
+    };
+  }
+
+  const fallback = 'Product Placement/Motor.jpg';
+  return {
+    imageUrl: fallback,
+    images: JSON.stringify([fallback]),
+    imageSource: 'placeholder-auto',
+    photoSetId: null,
+  };
+}
+
 function buildAffiliateInfo(brand, name) {
   const manufacturer = slugManufacturer(brand);
   const affiliateId = `ETL_${String(brand || 'ETL').toUpperCase().replace(/[^A-Z0-9]+/g, '_')}_001`;
@@ -92,8 +136,7 @@ function buildFullDatabaseRow(apiProduct, techName) {
   const name = apiProduct.name || 'ETL Certified Product';
   const power = extractPowerFromFeatures(apiProduct.features);
   const energyRating = extractEnergyRatingFromFeatures(apiProduct.features);
-  const imageUrl = extractApiImageUrl(apiProduct) || 'Product Placement/Motor.jpg';
-  const imageSource = /img\.etl\.energysecurity\.gov\.uk/i.test(imageUrl) ? 'etl-api' : 'placeholder-auto';
+  const photos = resolveProductImages(apiProduct, brand);
   const now = new Date().toISOString();
   const techLabel = techName || `Technology ${techId}`;
 
@@ -111,11 +154,11 @@ function buildFullDatabaseRow(apiProduct, techName) {
     efficiency: 'High',
     runningCostPerYear: 0,
     modelNumber: apiProduct.modelNumber || null,
-    imageUrl,
+    imageUrl: photos.imageUrl,
     sku: String(apiProduct.id),
     price: 0,
     powerDisplay: `${power}kW`,
-    images: imageUrl ? JSON.stringify([imageUrl]) : '[]',
+    images: photos.images,
     videos: '[]',
     descriptionShort,
     descriptionFull,
@@ -168,7 +211,8 @@ function buildFullDatabaseRow(apiProduct, techName) {
     collectionCurrency: 'GBP',
     collectionRegion: 'uk.england',
     collectionAgenciesCount: 0,
-    imageSource,
+    imageSource: photos.imageSource,
+    photoSetId: photos.photoSetId,
     etlTechnologyId: techId,
     etlTechnologyName: techLabel,
   };
@@ -388,6 +432,23 @@ async function main() {
     });
   }
 
+  const photoSets = {};
+  let etlPhotoCount = 0;
+  let placeholderCount = 0;
+  for (const row of rows) {
+    if (row.photoSetId) photoSets[row.photoSetId] = (photoSets[row.photoSetId] || 0) + 1;
+    else if (row.imageSource === 'etl-api') etlPhotoCount += 1;
+    else placeholderCount += 1;
+  }
+  console.log('\nPhotos:');
+  console.log(`  ETL photo: ${etlPhotoCount}`);
+  for (const [setId, count] of Object.entries(photoSets)) {
+    const set = PHOTO_SETS.find((entry) => entry.id === setId);
+    const n = set?.urls?.length || 0;
+    console.log(`  ${set?.label || setId}: ${count} products × ${n} Wix photos`);
+  }
+  if (placeholderCount) console.log(`  Motor stand-in (no photo set matched): ${placeholderCount}`);
+
   const report = {
     generatedAt: new Date().toISOString(),
     mode: APPLY ? 'apply' : 'dry-run',
@@ -396,6 +457,7 @@ async function main() {
     missingCount: rows.length,
     grantsWith: grantsPreview.withGrants,
     grantsWithout: grantsPreview.withoutGrants,
+    photos: { etlPhotoCount, photoSets, placeholderCount },
     byTechnology: techRows,
     productIds: rows.map((r) => r.id),
   };
