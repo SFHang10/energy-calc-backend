@@ -97,9 +97,132 @@
   .card p { margin: 0; font-size: 0.92rem; }
   ul { margin: 0 0 12px; padding-left: 1.15rem; }
   li { margin: 0 0 8px; }
+  .path {
+    position: relative;
+    min-height: 332px;
+    margin: 0 0 14px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: rgba(8, 16, 12, 0.55);
+    overflow: hidden;
+  }
+  .path::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(from 120deg, transparent 0 65%, rgba(61, 214, 140, 0.08) 72%, transparent 82%);
+    animation: path-swirl 28s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes path-swirl { to { transform: rotate(360deg); } }
+  .path-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94%, 760px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 1;
+  }
+  .path-layer.top { top: 16px; }
+  .path-layer.mid { top: 108px; }
+  .path-layer.bot { bottom: 16px; }
+  .path-label {
+    font-family: var(--font);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+  }
+  .path-faces { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; }
+  .path-faces span {
+    width: 58px;
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--muted);
+    animation: path-bob 2.6s ease-in-out infinite;
+  }
+  .path-faces span:nth-child(2) { animation-delay: 0.12s; }
+  .path-faces span:nth-child(3) { animation-delay: 0.24s; }
+  .path-faces span:nth-child(4) { animation-delay: 0.36s; }
+  .path-faces span:nth-child(5) { animation-delay: 0.48s; }
+  .path-faces span:nth-child(6) { animation-delay: 0.6s; }
+  .path-faces span:nth-child(7) { animation-delay: 0.72s; }
+  .path-faces img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 2px solid rgba(201, 169, 97, 0.7);
+    background: #0b1611;
+    display: block;
+    margin: 0 auto 4px;
+  }
+  @keyframes path-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .path-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .path-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 169, 97, 0.85);
+    background: #143224;
+    color: #f4fff8;
+    font-family: var(--font);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .path-beam {
+    position: absolute;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, transparent, rgba(61, 214, 140, 0.7), transparent);
+    animation: path-pulse 1.4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .path-beam.a { top: 48px; height: 52px; }
+  .path-beam.b { top: 210px; height: 40px; }
+  .path-packet {
+    position: absolute;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: #7ec8ff;
+    box-shadow: 0 0 12px rgba(126, 200, 255, 0.8);
+    animation: path-packet 1.8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .path-packet.a { top: 48px; }
+  .path-packet.b { top: 210px; animation-delay: 0.4s; }
+  @keyframes path-pulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 0.95; }
+  }
+  @keyframes path-packet {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(28px); opacity: 0; }
+  }
   @media (max-width: 720px) {
     .cards { grid-template-columns: 1fr; }
     header h1 { font-size: 1.6rem; }
+    .path { min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px 10px 18px; }
+    .path-layer { position: static; transform: none; width: 100%; }
+    .path-beam, .path-packet { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .path::before, .path-faces span, .path-beam, .path-packet { animation: none; }
   }
 </style>
 </head>
@@ -117,6 +240,36 @@
     <div>
       <strong><a href="/greenways/systems-agent">Edwardo</a></strong>
       <span>Systems · monitoring</span>
+    </div>
+  </div>
+
+  <div class="path" aria-label="Suggested systems design and allocation. Team analytics uses the readings.">
+    <div class="path-beam a" aria-hidden="true"></div>
+    <div class="path-beam b" aria-hidden="true"></div>
+    <div class="path-packet a" aria-hidden="true"></div>
+    <div class="path-packet b" aria-hidden="true"></div>
+    <div class="path-layer top">
+      <div class="path-label">Suggested systems design and allocation</div>
+    </div>
+    <div class="path-layer mid">
+      <div class="path-label">Team analytics</div>
+      <div class="path-faces">
+        <span><img src="https://static.wixstatic.com/media/c123de_46943b6b1f8d41a59960fd8fdde4097b~mv2.png" alt="" width="42" height="42">Andrieus</span>
+        <span><img src="https://static.wixstatic.com/media/c123de_63359ab891354966aa9ff792fe998677~mv2.png" alt="" width="42" height="42">Vincent</span>
+        <span><img src="https://static.wixstatic.com/media/c123de_126830b1fc224df880dfa37ec830620e~mv2.png" alt="" width="42" height="42">Artemis</span>
+        <span><img src="https://static.wixstatic.com/media/c123de_c7cdbed4a4ee407289677a4f0079c1e5~mv2.png" alt="" width="42" height="42">Zara</span>
+        <span><img src="https://static.wixstatic.com/media/c123de_333c90ab8930465a98b503e1d24316b4~mv2.png" alt="" width="42" height="42">Cheryce</span>
+        <span><img src="https://static.wixstatic.com/media/c123de_dc5b2e3e4aef4cc4b75c7b44888281bd~mv2.png" alt="" width="42" height="42">Zyanne</span>
+        <span><img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="" width="42" height="42" style="object-position:center 28%">Edwardo</span>
+      </div>
+    </div>
+    <div class="path-layer bot">
+      <div class="path-row">
+        <span class="path-chip">Clamp</span>
+        <span class="path-chip">Read only</span>
+        <span class="path-chip">Notification only</span>
+        <span class="path-chip">Manual valve</span>
+      </div>
     </div>
   </div>
 
@@ -161,7 +314,7 @@
     <h2>The message comes to you</h2>
     <p>The useful alert is a plain one: this circuit is still on, gas is still flowing, or water is running while you are closed. You see it on your phone or on the dashboard. The kitchen does not act on it by itself.</p>
     <p>Ask the installer to keep the monitors off the network that runs the card machines. A meter should not be a door into the till.</p>
-    <p>More can sit on this page later: a named valve, a photo of the shut-off, and the alert wording you want staff to see. The rule stays the same. Read, notify, and leave the valve in a person’s hand.</p>
+    <p>The picture above is the setup. The rule stays the same. Read, notify, and leave the valve in a person’s hand.</p>
     <p><a class="btn" href="/greenways/greenways-restaurant-savings-example.html">Back to the restaurant report</a><a class="btn" href="/greenways/systems-agent">Ask Edwardo</a></p>
   </section>
 </div>
