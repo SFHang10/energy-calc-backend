@@ -85,6 +85,167 @@
   .voice strong, .agent strong { font-family: var(--font); }
   .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .chip { border: 1px solid var(--line); background: rgba(16, 32, 24, 0.8); border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; }
+  a.chip { color: var(--text); text-decoration: none; }
+  a.chip-security { border-color: rgba(192, 132, 252, 0.95); }
+  section.fold { position: relative; overflow: hidden; }
+  section.fold > .agent,
+  section.fold > h2 { padding-right: 180px; }
+  .lure {
+    position: absolute;
+    top: 16px;
+    right: 14px;
+    width: 168px;
+    height: 72px;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .lure-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3dd68c;
+    animation: lureDot 2.2s ease-in-out infinite;
+    z-index: 2;
+  }
+  .lure-pulse .lure-dot, .lure-orbit .lure-dot { background: #ffb830; }
+  .lure-bars .lure-dot, .lure-sweep .lure-dot { background: #5ee0ff; }
+  .lure-wave .lure-dot { background: #7ec8ff; }
+  .lure svg { display: block; width: 100%; height: 100%; }
+  .lure-pulse path, .lure-curve path {
+    fill: none;
+    stroke: rgba(255, 184, 48, 0.95);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    filter: drop-shadow(0 0 6px rgba(255, 184, 48, 0.45));
+    animation: lureDraw 3.2s ease-in-out infinite;
+  }
+  .lure-curve path {
+    stroke: #3dd68c;
+    filter: drop-shadow(0 0 8px rgba(61, 214, 140, 0.5));
+  }
+  .lure-rings i {
+    position: absolute;
+    left: 50%;
+    top: 54%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 2px solid rgba(61, 214, 140, 0.7);
+    border-radius: 50%;
+    animation: lureRing 2.8s ease-out infinite;
+  }
+  .lure-rings i:nth-child(2) { animation-delay: 0.95s; }
+  .lure-rings i:nth-child(3) { animation-delay: 1.9s; }
+  .lure-barset {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 6px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4px;
+    height: 52px;
+  }
+  .lure-barset i {
+    display: block;
+    width: 8px;
+    border-radius: 4px 4px 2px 2px;
+    background: linear-gradient(180deg, rgba(255, 184, 48, 0.98), rgba(61, 214, 140, 0.7));
+    transform-origin: bottom center;
+    animation: lureBar 1.15s ease-in-out infinite;
+  }
+  .lure-barset i:nth-child(1) { height: 28%; }
+  .lure-barset i:nth-child(2) { height: 48%; animation-delay: 0.1s; }
+  .lure-barset i:nth-child(3) { height: 72%; animation-delay: 0.2s; }
+  .lure-barset i:nth-child(4) { height: 96%; animation-delay: 0.3s; }
+  .lure-barset i:nth-child(5) { height: 64%; animation-delay: 0.4s; }
+  .lure-barset i:nth-child(6) { height: 84%; animation-delay: 0.5s; }
+  .lure-barset i:nth-child(7) { height: 52%; animation-delay: 0.6s; }
+  .lure-wave svg { width: 200%; animation: lureWave 2.6s linear infinite; }
+  .lure-wave path {
+    fill: none;
+    stroke: #7ec8ff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 8px rgba(126, 200, 255, 0.55));
+  }
+  .sweep {
+    position: absolute;
+    left: 50%;
+    top: 54%;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-radius: 50%;
+    border: 2px solid rgba(94, 224, 255, 0.4);
+    background:
+      radial-gradient(circle, rgba(94, 224, 255, 0.9) 0 4px, transparent 5px),
+      repeating-radial-gradient(circle, transparent 0 10px, rgba(94, 224, 255, 0.28) 11px 12px),
+      conic-gradient(from 0deg, rgba(94, 224, 255, 0.72), rgba(94, 224, 255, 0) 48deg, transparent 49deg);
+    animation: lureSpin 3.6s linear infinite;
+  }
+  .orbit {
+    position: absolute;
+    left: 50%;
+    top: 54%;
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+    border: 1px solid rgba(201, 169, 97, 0.4);
+    border-radius: 50%;
+    animation: lureSpin 7s linear infinite;
+  }
+  .orbit::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(61, 214, 140, 0.35);
+    border-radius: 50%;
+  }
+  .orbit i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffb830;
+    top: -4px;
+    left: 50%;
+    margin-left: -4px;
+    box-shadow: 0 0 12px rgba(255, 184, 48, 0.85);
+  }
+  .orbit i:nth-child(2) { top: auto; bottom: 4px; left: -4px; margin: 0; background: #3dd68c; box-shadow: 0 0 8px rgba(61, 214, 140, 0.85); }
+  .orbit i:nth-child(3) { top: 50%; left: auto; right: -4px; margin: -4px 0 0; background: #7ec8ff; box-shadow: 0 0 8px rgba(126, 200, 255, 0.85); }
+  @keyframes lureDot {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+  @keyframes lureDraw {
+    0% { stroke-dashoffset: 100; opacity: 0.45; }
+    42% { stroke-dashoffset: 0; opacity: 1; }
+    78% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 100; opacity: 0.35; }
+  }
+  @keyframes lureRing {
+    0% { transform: scale(0.4); opacity: 0.85; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  @keyframes lureBar {
+    0%, 100% { transform: scaleY(0.55); opacity: 0.6; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes lureWave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes lureSpin { to { transform: rotate(360deg); } }
   section {
     background: linear-gradient(180deg, rgba(16, 32, 24, 0.94), rgba(10, 22, 16, 0.94));
     border: 1px solid var(--line);
@@ -458,11 +619,19 @@
     .work-beam, .work-packet { display: none; }
     .project.is-open { grid-template-columns: 1fr; }
     .project-photo { height: 180px; min-height: 0; }
+    .lure { width: 96px; height: 48px; top: 12px; right: 8px; }
+    .lure-barset { height: 34px; }
+    .sweep, .orbit { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+    section.fold > .agent,
+    section.fold > h2 { padding-right: 104px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .why-stat.counted strong, .case-stat.counted strong,
     .work-stage::before, .work-chip, .work-faces span, .work-beam, .work-packet,
-    .demo-meters animate, .demo-meters animateTransform { display: none; }
+    .demo-meters animate, .demo-meters animateTransform,
+    .lure { display: none; }
+    section.fold > .agent,
+    section.fold > h2 { padding-right: 0; }
   }
 </style>
 </head>
@@ -485,7 +654,8 @@
     <p class="aim">Sources for those four figures: <a href="https://www.iea.org/reports/energy-efficiency-2023" target="_blank" rel="noopener">IEA Energy Efficiency 2023</a>, <a href="https://www.carbontrust.com/resources/automatic-monitoring-and-targeting" target="_blank" rel="noopener">Carbon Trust monitoring and targeting</a>, and the <a href="/greenways/energy-monitoring-references">energy monitoring references</a>. The hotel figure is published in pounds, about €434k. Where this report adds the other currency, that second figure is an approximate conversion at about €1.15 to £1, the same rate already used on the retrofit costs.</p>
     <div class="meta">
       <span class="chip">Demo template · a restaurant building</span>
-      <span class="chip">4 December 2026</span>
+      <span class="chip">14 December 2026</span>
+      <a class="chip chip-security" href="/greenways/greenways-restaurant-security-monitoring.html">System Security</a>
     </div>
   </header>
 
@@ -618,6 +788,7 @@
   </section>
 
   <section class="fold">
+    <div class="lure lure-pulse" aria-hidden="true"><span class="lure-dot"></span><svg viewBox="0 0 240 120" preserveAspectRatio="none"><path pathLength="100" d="M0 72 H36 L54 24 L74 104 L94 48 L114 80 H150 L168 36 L188 96 L208 60 H240"/></svg></div>
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_126830b1fc224df880dfa37ec830620e~mv2.png" alt="Artemis" width="54" height="54">
       <div>
@@ -672,6 +843,7 @@
   </section>
 
   <section class="fold">
+    <div class="lure lure-rings" aria-hidden="true"><span class="lure-dot"></span><span class="lure-rings"><i></i><i></i><i></i></span></div>
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_126830b1fc224df880dfa37ec830620e~mv2.png" alt="Artemis" width="54" height="54">
       <div>
@@ -704,6 +876,7 @@
   </section>
 
   <section class="fold">
+    <div class="lure lure-bars" aria-hidden="true"><span class="lure-dot"></span><span class="lure-barset"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_126830b1fc224df880dfa37ec830620e~mv2.png" alt="Artemis" width="54" height="54">
       <div>
@@ -777,6 +950,7 @@
   </section>
 
   <section class="fold">
+    <div class="lure lure-wave" aria-hidden="true"><span class="lure-dot"></span><svg viewBox="0 0 480 120" preserveAspectRatio="none"><path d="M0 70 Q 40 18 80 70 T 160 70 T 240 70 T 320 70 T 400 70 T 480 70"/></svg></div>
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_dc5b2e3e4aef4cc4b75c7b44888281bd~mv2.png" alt="Zyanne" width="54" height="54">
       <div>
@@ -814,6 +988,7 @@
   </section>
 
   <section class="fold">
+    <div class="lure lure-sweep" aria-hidden="true"><span class="lure-dot"></span><span class="sweep"></span></div>
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_eeb61cbf84bd402eb642e28b2b457c76~mv2.png" alt="Edwardo" width="54" height="54" style="object-position:center 28%">
       <div>
@@ -848,6 +1023,7 @@
   </section>
 
   <section class="kitchens fold" id="refurbished">
+    <div class="lure lure-orbit" aria-hidden="true"><span class="lure-dot"></span><span class="orbit"><i></i><i></i><i></i></span></div>
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_333c90ab8930465a98b503e1d24316b4~mv2.png" alt="Cheryce" width="54" height="54">
       <div>
@@ -927,6 +1103,7 @@
   </section>
 
   <section class="fold">
+    <div class="lure lure-curve" aria-hidden="true"><span class="lure-dot"></span><svg viewBox="0 0 240 120" preserveAspectRatio="none"><path pathLength="100" d="M12 100 C 48 98, 78 92, 108 68 S 168 22, 228 16"/></svg></div>
     <div class="agent">
       <img src="https://static.wixstatic.com/media/c123de_63359ab891354966aa9ff792fe998677~mv2.png" alt="Vincent" width="54" height="54">
       <div>
