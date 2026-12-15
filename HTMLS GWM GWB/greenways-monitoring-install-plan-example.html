@@ -63,8 +63,42 @@
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 1;
     background: rgba(7, 17, 13, 0.32);
     pointer-events: none;
+  }
+  .hero-sensors {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .sensor-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: #3dd68c;
+    box-shadow: 0 0 8px rgba(61, 214, 140, 0.95);
+  }
+  .sensor-dot::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid rgba(61, 214, 140, 0.9);
+    animation: sensor-pulse 2.6s ease-out infinite;
+  }
+  .sensor-dot:nth-child(2)::after { animation-delay: 0.7s; }
+  .sensor-dot:nth-child(3)::after { animation-delay: 1.3s; }
+  .sensor-dot:nth-child(4)::after { animation-delay: 1.9s; }
+  @keyframes sensor-pulse {
+    0% { transform: scale(0.55); opacity: 0.95; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sensor-dot::after { animation: none; opacity: 0.65; }
   }
   .hero-photo {
     display: block;
@@ -301,6 +335,12 @@
       width="1200"
       height="220"
     >
+    <div class="hero-sensors" aria-hidden="true">
+      <span class="sensor-dot" style="top:20%;left:16%"></span>
+      <span class="sensor-dot" style="top:32%;left:24%"></span>
+      <span class="sensor-dot" style="top:40%;left:28%"></span>
+      <span class="sensor-dot" style="top:44%;left:20%"></span>
+    </div>
   </div>
 
   <header>
